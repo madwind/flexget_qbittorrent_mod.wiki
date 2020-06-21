@@ -48,3 +48,30 @@
 | keep_disk_space | integer | 磁盘剩余空间阈值，低于阈值才会执行删除 单位：GiB
 | dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，执行限速（0为不限速）。单位：Byte
 | dl_limit_interval | integer | 执行删除后 预计剩余磁盘空间 < keep_disk_space，将下载速度限制为 剩余磁盘空间/dl_limit_interval，用于保证时间内不会将磁盘用尽。单位：秒
+
+#### 修改
+```yml
+    qbittorrent_mod:
+      action:
+        modify:
+          tag_by_tracker: yes
+          replace_trackers:
+            'http://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx': 'https://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx'
+```
+##### 可用属性
+|Property | Type | Description
+-|-|-
+| tag_by_tracker | boolean | 提取tracker主域名，为种子添加标签
+| replace_trackers | map | 替换tracker
+
+#### 恢复
+```yml
+    qbittorrent_mod:
+      action:
+        resume:
+          recheck_torrents: true
+```
+##### 可用属性
+|Property | Type | Description
+-|-|-
+| recheck_torrents | boolean | 如果保存路径上没有种子在正常做种，则重新校验种子，用于检测辅种跳检，将种子还原成0进度状态
