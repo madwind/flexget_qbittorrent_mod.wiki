@@ -22,3 +22,4 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
         username: <username>
         password: <password>
 ```
+* hdcity 需要填写 cookie 与 user-agent
