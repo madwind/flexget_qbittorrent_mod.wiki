@@ -1,1 +1,101 @@
-auto_sign_in
+## auto_sign_in
+
+自动签到 包含了 签到，读取收件箱未读消息 功能
+
+验证码签到功能需安装baidu-aip
+
+```yaml
+    auto_sign_in:
+      user-agent: <user-agent>
+      command_executor: 'http://selenium-chrome:4444/wd/hub'
+      max_workers: 4 #线程数
+      aipocr:
+        app_id: <app_id>
+        api_key: <api_key>
+        secret_key: <secret_key>
+      sites:
+        <site_name>: <cookie>
+        <site_name>:
+          base_url: <url>
+          url: <url>
+          cookie: 'xxxxxxxxxxxx'
+          method: <get, post, post_form, question>
+          data:
+            <name>: <regex>
+            fixed:
+              <name>: <value>
+          succeed_regex: <regex>
+          wrong_regex: <regex>
+```
+### 已适配站点
+如 ptsites.sites 目录下存在需要的站点 只需配置相应的 主域名: cookie，例：
+```yaml
+      sites:
+        1ptba: xxxxxxxx
+```
+但是也有因cookie过期太快，而改用模拟登陆的站点，如以下两个站点:
+```yaml
+      sites:
+        hdpost:
+          login:
+            usernameOrEmail: xxxxxxxx
+            password: xxxxxxxx
+        skyey2:
+          login:
+            username: xxxxxxxx
+            password: xxxxxxxx
+```
+### 自定义站点
+1. 直接访问，如无网络错误或302跳转 直接返回成功
+```yml
+        pt1:
+          url: http://pt1.com/
+          cookie: 'xxxxxxxxxxxxx'
+          get_message: <NexusPHP, Gazelle, no> #获取未读消息 支持NexusPHP Gazelle,默认为NexusPHP
+```
+2. 访问签到地址，并返回正则匹配结果
+```yml
+        pt2:
+          url: https://pt2.com/attendance.php
+          cookie: 'xxxxxxxxxx'
+          succeed_regex: '这是您的第 .* 次签到，已连续签到 .* 天，本次签到获得 .* 个魔力值。|您今天已经签到过了，请勿重复刷新。'
+```
+3. 访问答题地址，穷举答题，匹配到正确答案后保存到 ptsites\question.json 用于下次答题
+```yml
+        pt3:
+          url: https://pt3.com/bakatest.php
+          cookie: 'xxxxxxxxx'
+          method: question
+          succeed_regex: '连续.*天签到,获得.*点魔力值|今天已经签过到了\(已连续.*天签到\)'
+          wrong_regex: '回答错误,失去 1 魔力值,这道题还会再考一次'
+```
+4. 
+```yml
+        pt4:
+          base_url: https://www.pt4.com/torrents.php
+          url: https://www.pt5.com/sign_in.php?action=sign_in
+          cookie: 'xxxxxxxxxxxxxxxx'
+          method: post
+          data:
+            fixed:
+              action: 'sign_in'
+          succeed_regex: '已连续签到.*天，此次签到您获得了.*魔力值奖励!|请不要重复签到哦！'
+```
+5.
+```yml
+        pt6:
+          #获取数据的url
+          base_url: https://pt5.com/
+          url: https://pt5.com/signed.php
+          cookie: 'xxxxxxxxxxxx'
+          method: post_form
+          data:
+            signed_timestamp: '(?<=signed_timestamp: ")\d{10}'
+            signed_token: '(?<=signed_token: ").*(?=")'
+          succeed_regex: '<b style="color:green;">已签到</b>|您已连续签到.*天，奖励.*积分，明天继续签到将获得.*积分奖励。'
+```
+签到结果保存在 entry['result'] 属性中
+
+未读信息保存在 entry['messages'] 属性中
+
+
