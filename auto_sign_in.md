@@ -19,8 +19,8 @@
           base_url: <url>
           url: <url>
           cookie: 'xxxxxxxxxxxx'
-          method: <get, post, post_form, question>
-          get_message: <no, NexusPHP, Gazelle>
+          method: [get|post|post_form|question]
+          get_message: [no|NexusPHP|Gazelle]
           data:
             <name>: <regex>
             fixed:
