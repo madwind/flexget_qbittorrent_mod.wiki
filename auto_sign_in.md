@@ -70,10 +70,9 @@
           succeed_regex: '连续.*天签到,获得.*点魔力值|今天已经签过到了\(已连续.*天签到\)'
           wrong_regex: '回答错误,失去 1 魔力值,这道题还会再考一次'
 ```
-4. 
+4. 以post方式提交 data.fiexed 中的数据
 ```yml
         pt4:
-          base_url: https://www.pt4.com/torrents.php
           url: https://www.pt5.com/sign_in.php?action=sign_in
           cookie: 'xxxxxxxxxxxxxxxx'
           method: post
@@ -82,10 +81,9 @@
               action: 'sign_in'
           succeed_regex: '已连续签到.*天，此次签到您获得了.*魔力值奖励!|请不要重复签到哦！'
 ```
-5.
+5.使用data中的正则从 base_url 中匹配数据，构造表单数据并以提交
 ```yml
         pt6:
-          #获取数据的url
           base_url: https://pt5.com/
           url: https://pt5.com/signed.php
           cookie: 'xxxxxxxxxxxx'
