@@ -4,7 +4,7 @@ Iyuu 自动辅种
 
 IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
 
-需在<http://api.iyuu.cn/docs.php?service=App.User.Login&detail=1&type=fold>绑定登陆
+需在 <http://api.iyuu.cn/docs.php?service=App.User.Login&detail=1&type=fold> 绑定登陆
 
 ```yaml
     iyuu_auto_reseed:
