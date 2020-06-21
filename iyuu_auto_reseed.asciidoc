@@ -18,7 +18,7 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
       qbittorrent_ressed:
         host: <qbittorrent web path>
         port: <port>
-        use_ssl: <yes, no>
+        use_ssl: [yes|no]
         username: <username>
         password: <password>
 ```
