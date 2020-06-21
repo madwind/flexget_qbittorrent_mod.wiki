@@ -20,6 +20,7 @@
           url: <url>
           cookie: 'xxxxxxxxxxxx'
           method: <get, post, post_form, question>
+          get_message: <no, NexusPHP, Gazelle>
           data:
             <name>: <regex>
             fixed:
@@ -46,12 +47,12 @@
             password: xxxxxxxx
 ```
 ### 自定义站点
-1. 直接访问，如无网络错误或302跳转 直接返回成功
+1. 直接访问，如无网络错误或302跳转 直接返回成功 并以Gazelle方式获取未读消息
 ```yml
         pt1:
           url: http://pt1.com/
           cookie: 'xxxxxxxxxxxxx'
-          get_message: <NexusPHP, Gazelle, no> #获取未读消息 支持NexusPHP Gazelle,默认为NexusPHP
+          get_message: 'Gazelle'
 ```
 2. 访问签到地址，并返回正则匹配结果
 ```yml
