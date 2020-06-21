@@ -1,4 +1,12 @@
 #### qbittorrent_mod
+#### 基础
+    qbittorrent_mod:
+      host: <qbittorrent web path>
+      port: 443
+      use_ssl: yes
+      username: <username>
+      password: <password>
+
 #### 添加
 ```yml
     qbittorrent_mod:
