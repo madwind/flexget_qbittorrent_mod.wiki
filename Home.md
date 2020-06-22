@@ -7,6 +7,8 @@ PS：对于大部分人而言 iyuu(辅种) amt(删种) flexget-nexusphp(筛选�
 
 tg: <https://t.me/flexget_qbittorrent_mod>
 
+qq群: 1128215750
+
 目前实现的功能有：
 - 下载、修改、删除种子：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/qbittorrent_mod>
 - 获取qbittorrent种子列表: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent>
