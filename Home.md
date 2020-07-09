@@ -20,7 +20,7 @@ qq群: 1128215750
 
 - IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
 
-- qBittorrent-Web-API：<https://github.com/qbittorrent/qBittorrent/wiki/Web-API-Documentation#api-v20>
+- qBittorrent-Web-API：<https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)>
 
 ### 系统需求
 - qBittorrent 4.1.4+
@@ -88,8 +88,8 @@ templates:
     qbittorrent_mod:
       action:
         add:
-          #当限速低于 4MiB 时 拒绝新种子
-          reject_on_dl_limit: 4194304 
+          #当限速低于 8MiB 时 拒绝新种子
+          reject_on_dl_limit: 8388608 
           #当下载速度大于 6MiB 时 拒绝新种子
           reject_on_dl_speed: 6291456
           #分类
