@@ -20,7 +20,7 @@
 ##### 可用属性
 |Property | Type | Description
 -|-|-
-| reject_on_dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。单位：Byte
+| reject_on_dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。取值范围应在 reject_on_dl_speed 与 dl_limit_on_succeeded 之间，否则可能会因为磁盘空间不足的自动限速，导致拒绝失败。单位：Byte
 | reject_on_dl_speed | integer\|boolean | 当下载速度大于设定值时 拒绝新种子(设为 no 禁用) 。单位：Byte
 |savepath  | string | Download folder
 |cookie  | string | Cookie sent to download the .torrent file
