@@ -83,3 +83,14 @@
 |Property | Type | Description
 -|-|-
 | recheck_torrents | boolean | 如果保存路径上没有种子在正常做种，则重新校验种子，用于检测辅种跳检，将种子还原成0进度状态
+
+#### 恢复
+```yml
+    qbittorrent_mod:
+      action:
+        pause: yse
+```
+##### 可用属性
+|Property | Type | Description
+-|-|-
+| pause | boolean | 暂停种子
