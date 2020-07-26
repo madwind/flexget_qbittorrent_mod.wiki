@@ -7,7 +7,7 @@
 ```yaml
     auto_sign_in:
       user-agent: <user-agent>
-      command_executor: 'http://selenium-chrome:4444/wd/hub'
+      command_executor: <command_executor> #暂时无用
       max_workers: 4 #线程数
       aipocr:
         app_id: <app_id>
