@@ -44,7 +44,11 @@ C:\Users\<YOURUSER>\flexget\plugins\  # Windows
 - 将所有的 .py 文件 与 ptsites 文件夹 解压至plugins
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
 
-### 自建flexget镜像
+### flexget镜像
+#### dockerhub
+- madwind/flexget
+
+#### 自建flexget镜像
 - 运行image-builder\build.sh 生成镜像，容器参数参考 image-builder\docker-compose.yml
 
 ### 配置模板
