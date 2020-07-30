@@ -46,10 +46,25 @@ C:\Users\<YOURUSER>\flexget\plugins\  # Windows
 
 ### flexget镜像
 #### dockerhub
-- madwind/flexget
+- <https://hub.docker.com/r/madwind/flexget>
 
 #### 自建flexget镜像
 - 运行image-builder\build.sh 生成镜像，容器参数参考 image-builder\docker-compose.yml
+
+```yaml
+  flexget:
+    image: ivonwei/flexget
+    container_name: flexget
+    environment:
+      FG_WEBUI_PASSWD: 12nfo34ivc043iv9
+      FG_LOG_LEVEL: INFO
+      TZ: Asia/Shanghai
+    volumes:
+      - <path for config files>:/root/.flexget/config
+      - <path for data files>:/downloads
+    ports:
+      - "3539:3539"
+```
 
 ### 配置模板
 更多配置可以学习Flexget官方文档
