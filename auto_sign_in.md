@@ -46,6 +46,15 @@
             username: xxxxxxxx
             password: xxxxxxxx
 ```
+m-team 二次验证
+格式 otpauth://totp/*****:****?secret=[secret_key]&issuer=*****
+```yml
+        m-team: <cookie> #单独配置cookie时，不会进行二次验证
+
+        m-team:
+          cookie: <cookie>
+          secret_key: <secret_key:> #当配置了secret_key时，如触发二次验证，则自动计算。
+```
 ### 自定义站点
 1. 直接访问，如无网络错误或302跳转 直接返回成功 并以Gazelle方式获取未读消息
 ```yml
