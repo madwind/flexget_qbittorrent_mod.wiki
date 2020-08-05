@@ -3,6 +3,7 @@
 自动签到 包含了 签到，读取收件箱未读消息 功能
 
 验证码签到功能需安装baidu-aip
+
 aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 ```yaml
     auto_sign_in:
