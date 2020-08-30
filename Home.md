@@ -58,7 +58,7 @@ C:\Users\<YOURUSER>\flexget\plugins\  # Windows
       FG_LOG_LEVEL: INFO
       TZ: Asia/Shanghai
     volumes:
-      - <path for config files>:/root/.flexget/config
+      - <path for config files>:/config
       - <path for data files>:/downloads
     ports:
       - "3539:3539"
