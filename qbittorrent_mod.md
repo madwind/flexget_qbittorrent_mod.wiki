@@ -45,7 +45,7 @@
             - pt2
           delete_files: true
           keep_disk_space: 10
-          dl_limit_on_succeeded: 8388608
+          alt_dl_limit_on_succeeded: 8388608
           dl_limit_interval: 900
 ```
 ##### 可用属性
@@ -54,7 +54,8 @@
 | check_reseed | array\|boolean |no（默认）：所有辅种中只要有一个满足删除条件，就全部删除<br>yes：所有辅种中只要有其中一个不满足条件则放弃删除<br>array：只检查匹配tracker的种子，全部满足就全部删除所有辅种
 | delete_files | boolean | 删种同时是否删除数据
 | keep_disk_space | integer | 磁盘剩余空间阈值，低于阈值才会执行删除 单位：GiB
-| dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，执行限速（0为不限速）。单位：Byte
+| dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置限速（0为不限速）。单位：Byte
+| alt_dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置备用限速（0为不限速，当 dl_limit_on_succeeded 不存在时才会生效）。单位：Byte
 | dl_limit_interval | integer | 执行删除后 预计剩余磁盘空间 < keep_disk_space，将下载速度限制为 剩余磁盘空间/dl_limit_interval，用于保证时间内不会将磁盘用尽。单位：秒
 
 #### 修改
