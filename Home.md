@@ -30,7 +30,7 @@ qq群: 1128215750
 ### 测试环境（全docker环境）
 - qBittorrent 4.2.5
 - Flexget 3.1.57
-- Python 3.8 (python-telegram-bot brotli baidu-aip pillow)
+- Python 3.8 (python-telegram-bot brotli baidu-aip pillow pandas matplotlib)
 
 ### 安装插件
 - 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
