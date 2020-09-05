@@ -13,7 +13,7 @@ qq群: 1128215750
 - 下载、修改、删除种子：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/qbittorrent_mod>
 - 获取qbittorrent种子列表: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent>
 - 辅种：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/iyuu_auto_reseed>
-- 自动签到: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/auto_sign_in>
+- 自动签到、统计: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/auto_sign_in>
 - 企业微信消息推送：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/wechat_work>
 
 参考：
