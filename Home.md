@@ -338,59 +338,6 @@ tasks:
       sites:
         #已适配网站（查看ptsites/sites下站点）
         1ptba: 'xxxxxxxxxxxxx'
-        #仅访问
-        pt1:
-          url: http://pt1.com/
-          cookie: 'xxxxxxxxxxxxx'
-          #获取未读消息 支持NexusPHP Gazelle,默认为NexusPHP
-          get_message: no
-        #访问签到地址 并使用正则匹配返回信息
-        pt2:
-          url: https://pt2.com/attendance.php
-          cookie: 'xxxxxxxxxx'
-          succeed_regex: '这是您的第 .* 次签到，已连续签到 .* 天，本次签到获得 .* 个魔力值。|您今天已经签到过了，请勿重复刷新。'
-        #答题签到
-        pt3:
-          url: https://pt3.com/bakatest.php
-          cookie: 'xxxxxxxxx'
-          #使用selenium跳过cf盾
-          cf: yes
-          method: question
-          succeed_regex: '连续.*天签到,获得.*点魔力值|今天已经签过到了\(已连续.*天签到\)'
-          wrong_regex: '回答错误,失去 1 魔力值,这道题还会再考一次'
-        #模拟登录
-        pt4:
-          url: https://pt4.com/api/check
-          #请求方式
-          request_method: put
-          #登陆地址
-          login_url: https://pt4.com/api/auth/signin
-          #登陆数据
-          login_data:
-            usernameOrEmail: 'xxxxxxxxx'
-            password: 'xxxxxxxxxxx'
-          succeed_regex: '"keepDays":\d+|YOU_ALREADY_CHECK_IN'
-        #提交固定数据
-        pt5:
-          base_url: https://www.pt5.com/torrents.php
-          url: https://www.pt5.com/sign_in.php?action=sign_in
-          cookie: 'xxxxxxxxxxxxxxxx'
-          method: post
-          data:
-            fixed:
-              action: 'sign_in'
-          succeed_regex: '已连续签到.*天，此次签到您获得了.*魔力值奖励!|请不要重复签到哦！'
-        #提交动态数据
-        pt6:
-          #获取数据的url
-          base_url: https://pt6.com/
-          url: https://pt6.com/signed.php
-          cookie: 'xxxxxxxxxxxx'
-          method: post
-          data:
-            signed_timestamp: '(?<=signed_timestamp: ")\d{10}'
-            signed_token: '(?<=signed_token: ").*(?=")'
-          succeed_regex: '<b style="color:green;">已签到</b>|您已连续签到.*天，奖励.*积分，明天继续签到将获得.*积分奖励。'
     accept_all: yes
     retry_failed:
       retry_time_multiplier: no
