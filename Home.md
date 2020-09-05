@@ -431,6 +431,8 @@ tasks:
              agent_id: 'xxxxxxxxxxxxxxxx'
              #用户id
              to_user: 'xxxxxxxxxxxxxxx'
+             #发送统计图片
+             image: 'details_report.png'
           - telegram:
               bot_token: xxxxxxxxxxx
               recipients:
