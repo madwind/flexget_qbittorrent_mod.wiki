@@ -1,6 +1,6 @@
 ## auto_sign_in
 
-自动签到 包含了 签到，读取收件箱未读消息 功能
+自动签到 包含了 签到，读取收件箱未读消息，统计信息 功能
 
 验证码签到功能需安装baidu-aip
 
@@ -107,4 +107,5 @@ m-team 二次验证
 
 未读信息保存在 entry['messages'] 属性中
 
+生成的 统计信息 保存在 puguins 目录下 details_report.png
 
