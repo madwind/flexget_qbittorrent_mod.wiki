@@ -25,7 +25,7 @@ qq群: 1128215750
 ### 系统需求
 - qBittorrent 4.1.4+
 - Flexget 3.0.19+
-- Python 3 (python-telegram-bot brotli baidu-aip pillow)
+- Python 3 (python-telegram-bot brotli baidu-aip pillow pandas matplotlib)
 
 ### 测试环境（全docker环境）
 - qBittorrent 4.2.5
