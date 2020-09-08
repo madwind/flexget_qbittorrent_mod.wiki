@@ -44,6 +44,10 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
           login:
             usernameOrEmail: xxxxxxxx
             password: xxxxxxxx
+        ourbits:
+          login:
+            username: xxxxxxxx
+            password: xxxxxxxx
         skyey2:
           login:
             username: xxxxxxxx
