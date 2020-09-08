@@ -4,6 +4,8 @@
 
 验证码签到功能需安装baidu-aip
 
+统计信息生成图片需安装pandas matplotlib
+
 aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 ```yaml
     auto_sign_in:
