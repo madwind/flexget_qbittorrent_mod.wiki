@@ -6,7 +6,36 @@
       use_ssl: yes
       username: <username>
       password: <password>
+      server_state: <boolean>
 ```
+#### 构造的entry属性列表
+当 server_state 为 yes 时，from_qbittorrent_mod 返回一个带有 qbittorent server_state 的 entry 示例属性如下
+      #  “flexget_connected”: Ture (附加属性，用于判断 flexget 是否可连接 qBittorrent)
+      #  "alltime_dl": 67529305436235,
+      #  "alltime_ul": 128593516966029,
+      #  "average_time_queue": 663,
+      #  "connection_status": "connected",
+      #  "dht_nodes": 0,
+      #  "dl_info_data": 3785088790745,
+      #  "dl_info_speed": 6971053,
+      #  "dl_rate_limit": 8388608,
+      #  "free_space_on_disk": 43182977024,
+      #  "global_ratio": "1.90",
+      #  "queued_io_jobs": 0,
+      #  "queueing": false,
+      #  "read_cache_hits": "45.29",
+      #  "read_cache_overload": "0",
+      #  "refresh_interval": 1500,
+      #  "total_buffers_size": 367558656,
+      #  "total_peer_connections": 141,
+      #  "total_queued_size": 0,
+      #  "total_wasted_session": 6118864719,
+      #  "up_info_data": 7115470683649,
+      #  "up_info_speed": 12400847,
+      #  "up_rate_limit": 10485760,
+      #  "use_alt_speed_limits": false,
+      #  "write_cache_overload": "0"
+
 #### 构造的entry属性列表
 
 在qbittorrent：/api/v2/torrents/info 返回的属性前加了qbittorrent前缀
