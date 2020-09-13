@@ -34,11 +34,7 @@ qq群: 1128215750
 
 ### 安装插件
 - 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
-- 在Flexget配置文件夹下新建plugins文件夹，例如：
-```
-~/.flexget/plugins/  # Linux
-C:\Users\<YOURUSER>\flexget\plugins\  # Windows
-```
+- 在Flexget的 config 文件夹下新建 plugins 文件夹，例如：
 - 将所有的 .py 文件 与 ptsites 文件夹 解压至plugins
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
 
@@ -55,6 +51,8 @@ C:\Users\<YOURUSER>\flexget\plugins\  # Windows
     container_name: flexget
     environment:
       FG_WEBUI_PASSWD: 12nfo34ivc043iv9
+      PUID: 1000
+      PGID：1000
       FG_LOG_LEVEL: INFO
       TZ: Asia/Shanghai
     volumes:
