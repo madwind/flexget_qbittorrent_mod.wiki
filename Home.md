@@ -11,7 +11,7 @@ qq群: 1128215750
 
 目前实现的功能有：
 - 下载、修改、删除种子：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/qbittorrent_mod>
-- 获取qbittorrent种子列表: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent>
+- 获取qbittorrent状态、种子列表: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent>
 - 辅种：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/iyuu_auto_reseed>
 - 自动签到、统计: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/auto_sign_in>
 - 企业微信消息推送：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/wechat_work>
@@ -389,42 +389,30 @@ tasks:
   warner:
     disable: [seen, seen_info_hash, retry_failed]
     from_qbittorrent_mod:
-      #生成一个带有server_state属性的entry
+      # 生成带 server_state 的唯一entry
       server_state: yes
     if:
-      #server_state 可选参数
-      #  "alltime_dl": 67529305436235,
-      #  "alltime_ul": 128593516966029,
-      #  "average_time_queue": 663,
-      #  "connection_status": "connected",
-      #  "dht_nodes": 0,
-      #  "dl_info_data": 3785088790745,
-      #  "dl_info_speed": 6971053,
-      #  "dl_rate_limit": 8388608,
-      #  "free_space_on_disk": 43182977024,
-      #  "global_ratio": "1.90",
-      #  "queued_io_jobs": 0,
-      #  "queueing": false,
-      #  "read_cache_hits": "45.29",
-      #  "read_cache_overload": "0",
-      #  "refresh_interval": 1500,
-      #  "total_buffers_size": 367558656,
-      #  "total_peer_connections": 141,
-      #  "total_queued_size": 0,
-      #  "total_wasted_session": 6118864719,
-      #  "up_info_data": 7115470683649,
-      #  "up_info_speed": 12400847,
-      #  "up_rate_limit": 10485760,
-      #  "use_alt_speed_limits": false,
-      #  "write_cache_overload": "0"
-
-      #如果剩余空间小于5G
+      # qBittorrent 不可连接
+      - 'not server_state["flexget_connected"]': accept
+      # 下载速度 < 1 MiB
+      - 'server_state["dl_info_speed"] < 1048576': accept
+      # 上传速度 < 1 MiB
+      - 'server_state["up_info_speed"] < 1048576': accept
+      # 磁盘剩余空间< 5 GiB
       - 'server_state["free_space_on_disk"] < 5368709120': accept
     template:
       - from_qbittorrent_template
     notify:
       entries:
-        message: "Title: {{title}}\nfree_space_on_disk: {{(server_state['free_space_on_disk']/1024/1024/1024)|int}} GiB"
+        message: |+
+          qBittorrent Server State:
+          {% if not server_state.flexget_connected %}
+          flexget_connected: False
+          {% else %}
+          dl_info_speed: {{(server_state['dl_info_speed']/1024/1024)|int}} MiB
+          up_info_speed: {{(server_state['up_info_speed']/1024/1024)|int}} MiB
+          free_space_on_disk: {{(server_state['free_space_on_disk']/1024/1024/1024)|int}} GiB
+          {% endif %}
         via:
           - wechat_work:
               corp_id: 'xxxxxxxxxxxxxxxxxxx'
