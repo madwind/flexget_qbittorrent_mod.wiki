@@ -1,9 +1,24 @@
 ## flexget_qbittorrent_mod
+首先推荐4个项目：
+- IYUUAutoReseed(辅种)
+- autoremove-torrents(删种)
+- flexget-nexusphp(筛选免费钟)
+- qiandao(签到)
+
+如果以上项目已经完全够用了，就不需要往下看了，pt吧内有很详尽的教程。
+
+***
 这原本是一个 Flexget 的 qBittorrent插件，因为懒得开新项目，已经变成大杂烩了
 
-PS：对于大部分人而言 iyuu(辅种) amt(删种) flexget-nexusphp(筛选免费钟) qiandao(签到) 已经完全够用了，pt吧内也有很详尽的教程。这个大杂烩是为了实现我自己需求的全自动化，只为能用就好，并没有想着朝简单易用的方向发展。
+这个大杂烩是为了实现我自己需求的全自动化，只为能用就好，并没有想着朝简单易用的方向发展。
 
-在使用这个又复杂、教程又烂的大杂烩之前，请三思。
+对插件使用有疑问，或者发现有BUG建议，欢迎来tg或者qq群找我。
+
+PS：提问前请
+- 学习 yaml 语法
+- 了解 flexget rss订阅 基础用法
+- 清楚自己需要的功能
+- 看完wiki
 
 tg: <https://t.me/flexget_qbittorrent_mod>
 
@@ -29,13 +44,13 @@ qq群: 1128215750
 
 ### 测试环境（全docker环境）
 - qBittorrent 4.2.5
-- Flexget 3.1.57
+- Flexget 3.1.70
 - Python 3.8 (python-telegram-bot brotli baidu-aip pillow pandas matplotlib)
 
 ### 安装插件
 - 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
-- 在Flexget的 config 文件夹下新建 plugins 文件夹，例如：
-- 将所有的 .py 文件 与 ptsites 文件夹 解压至plugins
+- 在Flexget的 config 文件夹下新建 plugins 文件夹
+- 将所有的 .py 文件 与 ptsites 文件夹 解压至 plugins 下
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
 
 ### flexget镜像(无插件)
