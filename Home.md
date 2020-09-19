@@ -14,11 +14,14 @@
 
 对插件使用有疑问，或者发现有BUG建议，欢迎来tg或者qq群找我。
 
-PS：提问前请
-- 学习 yaml 语法
+PS：提问前
+- 了解 yaml 语法
 - 了解 flexget rss订阅 基础用法
 - 清楚自己需要的功能
-- 看完wiki
+- 看完wiki <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/home>
+- 关于上述4个推荐项目，我懂的并不比你多，所以请不要问我
+
+######进群口令: 115599
 
 tg: <https://t.me/flexget_qbittorrent_mod>
 
