@@ -21,7 +21,7 @@ PS：提问前
 - 看完wiki <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/home>
 - 关于上述4个推荐项目，我懂的并不比你多，所以请不要问我
 
-######进群口令: 115599
+###### 进群口令: 115599
 
 tg: <https://t.me/flexget_qbittorrent_mod>
 
