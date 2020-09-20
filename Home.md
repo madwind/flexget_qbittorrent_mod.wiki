@@ -80,10 +80,11 @@ qq群: 1128215750
       - "3539:3539"
 ```
 
-### 配置模板
+### 配置说明
 更多配置可以学习Flexget官方文档
 
 [config_example.yml](https://github.com/IvonWei/flexget_qbittorrent_mod/blob/master/config_example.yml)是我当前正在使用的配置，仅供参考
+
 
 ```yaml
 web_server:
@@ -332,8 +333,8 @@ tasks:
       - qbittorrent_state == 'missingFiles' or (qbittorrent_state in ['pausedDL'] and qbittorrent_completed == 0): accept
       #如种子的tag带有 pt1 并且做种时间小于48小时则拒绝 v0.2.9新增:seeding_time share_ratio属性
       - "'pt1' in qbittorrent_tags and qbittorrent_seeding_time<48*60*60": reject
-    #官方sort_by插件：按最后活动时间从早到晚排序 优先删除
-    sort_by: qbittorrent_last_activity
+   #官方sort_by插件：按最后活动时间从早到晚排序 优先删除
+   sort_by: qbittorrent_last_activity
    template:
       - from_qbittorrent_template
       - qbittorrent_base_template      
