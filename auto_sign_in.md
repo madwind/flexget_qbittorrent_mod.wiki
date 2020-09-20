@@ -51,6 +51,7 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 ### qbittorrent
 qbittorrent 信息获取
 ```yaml
+      sites:
         qbittorrent:
           # 为客户端命名
           name: <qbittorrent_name>
