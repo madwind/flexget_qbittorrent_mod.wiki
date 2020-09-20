@@ -83,7 +83,7 @@ qq群: 1128215750
 ### 配置模板
 更多配置可以学习Flexget官方文档
 
-config_example.yml是我当前正在使用的配置，仅供参考
+[config_example.yml](https://github.com/IvonWei/flexget_qbittorrent_mod/blob/master/config_example.yml)是我当前正在使用的配置，仅供参考
 
 ```yaml
 web_server:
