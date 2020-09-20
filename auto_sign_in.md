@@ -49,7 +49,7 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 
 ```
 ### qbittorrent
-
+qbittorrent 信息获取
 ```yaml
         qbittorrent:
           # 为客户端命名
