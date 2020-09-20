@@ -12,7 +12,7 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
     iyuu_auto_reseed:
       iyuu: <token>
       passkeys:
-        <site_name>: <cookie>
+        <site_name>: <passkey>
         hdcity:
           headers:
             cookie: <cookie>
