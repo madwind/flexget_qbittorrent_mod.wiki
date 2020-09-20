@@ -6,6 +6,8 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
 
 需在 <http://api.iyuu.cn/docs.php?service=App.User.Login&detail=1&type=fold> 绑定登陆
 
+需配合 from_qbittorrent_mod 获取种子信息，并保证 from_qbittorrent_mod 执行优先级高于 iyuu_auto_reseed
+
 ```yaml
     iyuu_auto_reseed:
       iyuu: <token>
@@ -15,11 +17,5 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
           headers:
             cookie: <cookie>
             user-agent: <user-agent>
-      qbittorrent_ressed:
-        host: <qbittorrent web path>
-        port: <port>
-        use_ssl: [yes|no]
-        username: <username>
-        password: <password>
 ```
 * hdcity 需要填写 cookie 与 user-agent
