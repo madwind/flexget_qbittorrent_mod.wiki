@@ -18,18 +18,6 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
         secret_key: <secret_key>
       sites:
         <site_name>: <cookie>
-        <site_name>:
-          base_url: <url>
-          url: <url>
-          cookie: 'xxxxxxxxxxxx'
-          method: [(default: get)|post|post_form|question]
-          get_message: [(default: NexusPHP)|Gazelle|no]
-          data:
-            <name>: <regex>
-            fixed:
-              <name>: <value>
-          succeed_regex: <regex>
-          wrong_regex: <regex>
 ```
 ### 已适配站点
 如 ptsites.sites 目录下存在需要的站点 只需配置相应的 主域名: cookie，例：
@@ -52,18 +40,26 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
           login:
             username: xxxxxxxx
             password: xxxxxxxx
-```
-m-team 二次验证
-格式 otpauth://totp/*****:****?secret=[secret_key]&issuer=*****
-```yml
-        m-team: <cookie> #单独配置cookie时，不会进行二次验证
-
         m-team:
-          cookie: <cookie>
-          secret_key: <secret_key:> #当配置了secret_key时，如触发二次验证，则自动计算。
+          login:
+            username: 'xxxxxxxx'
+            password: 'xxxxxxxx'
+            #二次验证, 扫描二维码得到文本 otpauth://totp/*****:****?secret=[secret_key]&issuer=***** (只取[secret_key]部分)
+            secret_key: <secret_key>
+
 ```
-### 自定义站点
-删除自定义站点方式 2020.9.5
+### qbittorrent
+
+```yaml
+        qbittorrent:
+          # 为客户端命名
+          name: <qbittorrent_name>
+          host: qbittorrent.example.com
+          port: 443
+          use_ssl: yes
+          username: xxxxxxx
+          password: xxxxxxx
+```
 
 签到结果保存在 entry['result'] 属性中
 
