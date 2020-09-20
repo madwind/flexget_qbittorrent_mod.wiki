@@ -95,26 +95,34 @@ web_server:
 variables:
   headers:
     user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36'
+  # "&" 设置锚点, "*" 引用锚点
+  via: &via_setting 
+    - wechat_work:
+        corp_id: 'xxxxxxxx'
+        #小程序secret
+        corp_secret: 'xxxxxxxx'
+        agent_id: 'xxxxxxxx'
+        #用户id
+        to_user: 'xxxxxxxx'
+    - telegram:
+        bot_token: xxxxxxxx
+        recipients:
+          - username: 'xxxxxxxx'
 
 templates:
   #从qBittorrent获取数据
   from_qbittorrent_template:
-    from_qbittorrent_mod:
-      host: qbittorrent.example.com
-      port: 443
-      use_ssl: yes
-      username: xxxxxxxx
-      password: xxxxxxxx
-
-  #基础
-  qbittorrent_base_template:
-    qbittorrent_mod:
+    from_qbittorrent_mod: &qbittorrent_setting
       host: qbittorrent.example.com
       port: 443
       #非https请设置为 no
       use_ssl: yes
       username: xxxxxxxx
       password: xxxxxxxx
+
+  #基础
+  qbittorrent_base_template:
+    qbittorrent_mod: *qbittorrent_setting
 
   #添加
   qbittorrent_add_template:
@@ -160,10 +168,12 @@ templates:
             - pt2
           #删种同时数据
           delete_files: true
-          #磁盘剩余空间小于10GiB时，才执行删除
+          #磁盘剩余空间小于 10 GiB时，才执行删除
           keep_disk_space: 10
-          #删除成功后限制下载速度为8MiB
-          dl_limit_on_succeeded: 8388608
+          #删除成功后限制下载速度为 8 MiB
+          dl_limit_on_succeeded: 0
+          #删除成功后限制备用下载速度为 8 MiB
+          alt_dl_limit_on_succeeded: 8388608
           #如执行任务后空间小于keep_disk_space，则自动限速为 (剩余空间 / dl_limit_interval) KiB/s, 不超过dl_limit_on_succeeded
           #单位：秒
           dl_limit_interval: 900
@@ -262,6 +272,11 @@ tasks:
   reseed:
     #优先级 1
     priority: 1
+    #插件优先级
+    plugin_priority:
+      #数字越大执行越早，先从from_qbittorrent_mod获取种子，再执行iyuu_auto_reseed
+      from_qbittorrent_mod: 250
+      iyuu_auto_reseed: 240
     iyuu_auto_reseed:
       #IYUU token 获取方法请查阅顶部介绍的 IYUUAutoReseed 项目
       iyuu: xxxxxxxxxxxxxxxxxxxx
@@ -272,13 +287,6 @@ tasks:
         pt123: xxxxxxxxxxxxxxxxxxxx
         # abc456.cn
         abc456: xxxxxxxxxxxxxxxxxxxx
-      #获取辅种数据的客户端
-      qbittorrent_ressed:
-        host: qbittorrent.example.com
-        port: 443
-        use_ssl: true
-        username: admin
-        password: 123456789xx
     accept_all: yes
     #只拒绝相同url的种子
     seen:
@@ -296,6 +304,7 @@ tasks:
     template:
       - qbittorrent_base_template
       - qbittorrent_add_template
+      - from_qbittorrent_template
 
   #自动开始
   resume:
@@ -344,8 +353,6 @@ tasks:
   sign_in:
     auto_sign_in:
       user-agent: '{? headers.user_agent ?}'
-      #selenium-chrome远程地址
-      command_executor: 'http://xxxxxx:4444/wd/hub'
       #baidu ocr参数
       aipocr_app_id: 'xxxxxxxxx'
       aipocr_api_key: 'xxxxxxxxx'
@@ -389,10 +396,8 @@ tasks:
         via:
           - wechat_work:
              corp_id: 'xxxxxxxxxxxxx'
-             #小程序secret
              corp_secret: 'xxxxxxxxxxxxxxx'
              agent_id: 'xxxxxxxxxxxxxxxx'
-             #用户id
              to_user: 'xxxxxxxxxxxxxxx'
              #发送统计图片
              image: 'details_report.png'
@@ -421,6 +426,7 @@ tasks:
     notify:
       entries:
         message: |+
+          {{ time }}
           qBittorrent Server State:
           {% if not server_state.flexget_connected -%}
           flexget_connected: False
@@ -429,14 +435,5 @@ tasks:
           up_info_speed: {{(server_state['up_info_speed']/1024/1024)|int}} MiB
           free_space_on_disk: {{(server_state['free_space_on_disk']/1024/1024/1024)|int}} GiB
           {% endif %}
-        via:
-          - wechat_work:
-              corp_id: 'xxxxxxxxxxxxxxxxxxx'
-              corp_secret: 'xxxxxxxxxxxxxxxxx'
-              agent_id: 'xxxxxxxxxxxxx'
-              to_user: 'xxxxxxxxxxx'
-          - telegram:
-              bot_token: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-              recipients:
-                - username: 'xxxxxxxxxx'
+        via: *via_setting
 ```
