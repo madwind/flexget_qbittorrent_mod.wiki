@@ -170,7 +170,7 @@ templates:
           delete_files: true
           #磁盘剩余空间小于 10 GiB时，才执行删除
           keep_disk_space: 10
-          #删除成功后限制下载速度为 8 MiB
+          #删除成功后限制下载速度为 0 （不限速）
           dl_limit_on_succeeded: 0
           #删除成功后限制备用下载速度为 8 MiB
           alt_dl_limit_on_succeeded: 8388608
