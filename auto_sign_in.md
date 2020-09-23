@@ -53,18 +53,24 @@ qbittorrent 信息获取
 ```yaml
       sites:
         qbittorrent:
-          # 为客户端命名
-          name: <qbittorrent_name>
-          host: qbittorrent.example.com
-          port: 443
-          use_ssl: yes
-          username: xxxxxxx
-          password: xxxxxxx
+            # 为客户端命名
+          - name: <qbittorrent_name>
+            host: qbittorrent.example.com
+            port: 443
+            use_ssl: yes
+            username: xxxxxxx
+            password: xxxxxxx
+          - name: <qbittorrent_name2>
+            host: qbittorrent2.example.com
+            port: 443
+            use_ssl: yes
+            username: xxxxxxx
+            password: xxxxxxx
 ```
 
 签到结果保存在 entry['result'] 属性中
 
 未读信息保存在 entry['messages'] 属性中
 
-生成的 统计信息 保存在 puguins 目录下 details_report.png
+生成的 统计信息 保存在 plugins 目录下 details_report.png
 
