@@ -12,5 +12,5 @@
               corp_secret: <corp_secret>
               agent_id: <agent_id>
               to_user: <to_user>
-              image: 'details_report.png' #发送 plugins 目录 下的 details_report.png 图片
+              image: 'details_report.png' #发送 config 目录 下的 details_report.png 图片
 ```
