@@ -432,8 +432,8 @@ tasks:
   warner:
     disable: [seen, seen_info_hash, retry_failed]
     from_qbittorrent_mod:
-      # 生成带 server_state 的唯一entry
-      server_state: yes
+      # 生成带 server_state 的唯一entry, 并设置 title 为 'qBittorrent Server State'
+      server_state: 'qBittorrent Server State'
     if:
       # qBittorrent 不可连接
       - 'not server_state["flexget_connected"]': accept
@@ -449,7 +449,7 @@ tasks:
       entries:
         message: |+
           {{ time }}
-          qBittorrent Server State:
+          {{ title }}:
           {% if not server_state.flexget_connected -%}
           flexget_connected: False
           {%- else -%}
