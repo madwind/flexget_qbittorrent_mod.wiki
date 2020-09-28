@@ -6,10 +6,16 @@
       use_ssl: yes
       username: <username>
       password: <password>
-      server_state: <boolean>
+      server_state: <boolean|string> # 生成带 server_state 的唯一entry
 ```
 #### 构造的entry属性列表
-当 server_state 为 yes 时，from_qbittorrent_mod 返回一个带有 qbittorent server_state 的 entry 示例属性如下
+生成带 server_state 的唯一entry
+
+当 server_state 为 真 时，title 为 'qBittorrent Server State'
+
+为 string 时，title 为 string
+
+ 示例属性如下
 ```yml
       #  “flexget_connected”: Ture (附加属性，用于判断 flexget 是否可连接 qBittorrent)
       #  "alltime_dl": 67529305436235,
