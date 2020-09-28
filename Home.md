@@ -159,25 +159,34 @@ templates:
           recheck_torrents: true
 
   #删除
-  qbittorrent_delete_template:
+  qbittorrent_delete_keeper_template:
     qbittorrent_mod:
       action:
         remove:
-          #array: 检查pt1,pt2的种子，全部满足删除条件则删除，包括辅种
-          check_reseed:
-            - pt1
-            - pt2
-          #删种同时数据
-          delete_files: true
-          #磁盘剩余空间小于 10 GiB时，才执行删除
-          keep_disk_space: 10
-          #删除成功后限制下载速度为 0 （不限速）
-          dl_limit_on_succeeded: 0
-          #删除成功后限制备用下载速度为 8 MiB
-          alt_dl_limit_on_succeeded: 8388608
-          #如执行任务后空间小于keep_disk_space，则自动限速为 (剩余空间 / dl_limit_interval) KiB/s, 不超过dl_limit_on_succeeded
-          #单位：秒
-          dl_limit_interval: 900
+          keeper:
+            #array: 检查pt1,pt2的种子，全部满足删除条件则删除，包括辅种
+            check_reseed:
+              - pt1
+              - pt2
+            #删种同时数据
+            delete_files: true
+            #磁盘剩余空间小于 10 GiB时，才执行删除
+            keep_disk_space: 10
+            #删除成功后限制下载速度为 0 （不限速）
+            dl_limit_on_succeeded: 0
+            #删除成功后限制备用下载速度为 8 MiB
+            alt_dl_limit_on_succeeded: 8388608
+            #如执行任务后空间小于keep_disk_space，则自动限速为 (剩余空间 / dl_limit_interval) KiB/s, 不超过dl_limit_on_succeeded
+            #单位：秒
+            dl_limit_interval: 900
+
+  #清理
+  qbittorrent_delete_cleaner_template:
+    qbittorrent_mod:
+      action:
+        remove:
+          cleaner:
+            delete_files: yes
 
 schedules:
   - tasks: [xxxx, xxxx, rss_download]
@@ -185,7 +194,7 @@ schedules:
       #1分钟
       minutes: 1
 
-  - tasks: [reseed, resume, delete, modify]
+  - tasks: [reseed, resume, delete, modify, clean]
     interval:
       minutes: 5
 
@@ -349,6 +358,18 @@ tasks:
       - from_qbittorrent_template
       - qbittorrent_base_template
       - qbittorrent_modify_template
+
+  #清理种子
+  clean:
+    priority: 5
+    disable: [ seen, seen_info_hash, retry_failed ]
+    if:
+      # tracker 信息为 'torrent not registered with this tracker'
+      - qbittorrent_tracker_msg == 'torrent not registered with this tracker': accept
+    template:
+      - from_qbittorrent_template
+      - qbittorrent_base_template
+      - qbittorrent_delete_cleaner_template
 
   #自动签到
   sign_in:
