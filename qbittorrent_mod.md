@@ -40,15 +40,24 @@
     qbittorrent_mod:
       action:
         remove:
-          check_reseed:
-            - pt1
-            - pt2
-          delete_files: true
-          keep_disk_space: 10
-          alt_dl_limit_on_succeeded: 8388608
-          dl_limit_interval: 900
+          keeper:
+            check_reseed:
+              - pt1
+              - pt2
+            delete_files: true
+            keep_disk_space: 10
+            alt_dl_limit_on_succeeded: 8388608
+            dl_limit_interval: 900
+          cleaner:
+            delete_files: true
 ```
-##### 可用属性
+##### keeper 与 cleaner 区别：
+keeper模式下 只要成功匹配，无论何时都会删除种子的所有辅种，并根据 delete_files 决定是否删除数据
+
+cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，也只会在种子所有的辅种都满足删除条件时才会删除文件
+
+一个任务只能使用一个模式
+##### keeper可用属性
 |Property | Type | Description
 -|-|-
 | check_reseed | array\|boolean |no（默认）：所有辅种中只要有一个满足删除条件，就全部删除<br>yes：所有辅种中只要有其中一个不满足条件则放弃删除<br>array：只检查匹配tracker的种子，全部满足就全部删除所有辅种
@@ -57,6 +66,11 @@
 | dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置限速（0为不限速）。单位：Byte
 | alt_dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置备用限速（0为不限速，当 dl_limit_on_succeeded 不存在时才会生效）。单位：Byte
 | dl_limit_interval | integer | 执行删除后 预计剩余磁盘空间 < keep_disk_space，将下载速度限制为 剩余磁盘空间/dl_limit_interval，用于保证时间内不会将磁盘用尽。单位：秒
+
+##### cleaner可用属性
+|Property | Type | Description
+-|-|-
+| delete_files | boolean | 删种同时是否删除数据
 
 #### 修改
 ```yml
