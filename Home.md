@@ -347,7 +347,7 @@ tasks:
    template:
       - from_qbittorrent_template
       - qbittorrent_base_template      
-      - qbittorrent_delete_template
+      - qbittorrent_delete_keeper_template
 
   #修改种子信息
   modify:
@@ -362,10 +362,14 @@ tasks:
   #清理种子
   clean:
     priority: 5
-    disable: [ seen, seen_info_hash, retry_failed ]
-    if:
-      # tracker 信息为 'torrent not registered with this tracker'
-      - qbittorrent_tracker_msg == 'torrent not registered with this tracker': accept
+    disable: [seen, seen_info_hash, retry_failed]
+    regexp:
+      # 正则匹配 qbittorrent_tracker_msg 中的信息
+      accept:
+        - '[Tt]orrent not registered with this tracker'
+        - 'Torrent banned'
+        - 'Unregistered torrent'
+      from: qbittorrent_tracker_msg
     template:
       - from_qbittorrent_template
       - qbittorrent_base_template
