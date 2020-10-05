@@ -85,7 +85,7 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
 |Property | Type | Description
 -|-|-
 | tag_by_tracker | boolean | 提取tracker主域名，为种子添加标签
-| replace_trackers | map | 替换tracker
+| replace_trackers | map | 替换tracker（value 为 False 时 则删除tracker）
 
 #### 恢复
 ```yml
