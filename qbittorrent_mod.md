@@ -46,13 +46,14 @@
               - pt2
             delete_files: true
             keep_disk_space: 10
+            alt_dl_limit_on_succeeded: 0
             alt_dl_limit_on_succeeded: 8388608
             dl_limit_interval: 900
           cleaner:
             delete_files: true
 ```
 ##### keeper 与 cleaner 区别：
-keeper模式下 只要成功匹配，无论何时都会删除种子的所有辅种，并根据 delete_files 决定是否删除数据
+keeper模式下 只要成功匹配，无论何时都会删除种子的所有辅种，并根据 delete_files 决定是否删除数据。会接管qBittorrent限速设置
 
 cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，也只会在种子所有的辅种都满足删除条件时才会删除文件
 
