@@ -65,7 +65,7 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
 | delete_files | boolean | 删种同时是否删除数据
 | keep_disk_space | integer | 磁盘剩余空间阈值，低于阈值才会执行删除 单位：GiB
 | dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置限速（0为不限速）。单位：Byte
-| alt_dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置备用限速（0为不限速，当 dl_limit_on_succeeded 不存在时才会生效）。单位：Byte
+| alt_dl_limit_on_succeeded | integer | 删除成功（预计剩余磁盘空间 > keep_disk_space ）后，设置备用限速（0为不限速）。单位：Byte
 | dl_limit_interval | integer | 执行删除后 预计剩余磁盘空间 < keep_disk_space，将下载速度限制为 剩余磁盘空间/dl_limit_interval，用于保证时间内不会将磁盘用尽。单位：秒
 
 ##### cleaner可用属性
