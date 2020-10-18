@@ -25,7 +25,7 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
       sites:
         1ptba: xxxxxxxx
 ```
-但是也有因cookie过期太快，而改用模拟登陆的站点，如以下两个站点:
+但是也有因cookie过期太快，而改用模拟登陆的站点，如以下站点:
 ```yaml
       sites:
         hdpost:
@@ -47,6 +47,15 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
             #二次验证, 扫描二维码得到文本 otpauth://totp/*****:****?secret=[secret_key]&issuer=***** (只取[secret_key]部分)
             secret_key: <secret_key>
 
+```
+dmhy:
+```yaml
+      sites:
+        dmhy:
+          username: <username>
+          cookie: 'xxxxxxx'
+          # 五个字符以上签到留言
+          comment: <comment>
 ```
 ### qbittorrent
 qbittorrent 信息获取
