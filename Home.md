@@ -42,13 +42,13 @@ qq群: 1128215750
 
 ### 系统需求
 - qBittorrent 4.1.4+
-- Flexget 3.0.19+
-- Python 3 (python-telegram-bot brotli baidu-aip pillow pandas matplotlib)
+- Flexget 3.0.19 ~ 3.1.72(python-telegram-bot==12.8 brotli baidu-aip pillow pandas matplotlib)
+- Python 3.8 
 
 ### 测试环境（全docker环境）
 - qBittorrent 4.2.5
-- Flexget 3.1.70
-- Python 3.8 (python-telegram-bot brotli baidu-aip pillow pandas matplotlib)
+- Flexget 3.1.72 (python-telegram-bot==12.8 brotli baidu-aip pillow pandas matplotlib)
+- Python 3.8.6
 
 ### 安装插件
 - 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
