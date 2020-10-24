@@ -392,11 +392,11 @@ tasks:
       server_state: yes
     accept_all: yes
     if:
-      #当IO任务队列大于 100 时 减少50最大连接数，最小不低于 manage_conn: min
+      #当IO任务队列大于 100 时，基于 当前连接数 - 50 设置最大连接数，最小不低于 manage_conn: min
       - 'server_state["queued_io_jobs"] > 100':
           set:
             step: -50
-      #当IO任务队列小于 20 时 增加50最大连接数，最大不高于 manage_conn: max
+      #当IO任务队列小于 20 时，基于 当前连接数 + 50 设置最大连接数，，最大不高于 manage_conn: max
       - 'server_state["queued_io_jobs"] < 20':
           set:
             step: 50
