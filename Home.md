@@ -158,6 +158,16 @@ templates:
           #如果保存路径上没有种子在正常做种，则重新校验种子，配合跳检，将种子还原成0进度状态
           recheck_torrents: true
 
+  #连接数管理
+  qbittorrent_manage_conn_template:
+    qbittorrent_mod:
+      action:
+        manage_conn:
+          #最小连接数
+          min: 100
+          #最大连接数
+          max: 2000
+
   #删除
   qbittorrent_delete_keeper_template:
     qbittorrent_mod:
@@ -374,6 +384,27 @@ tasks:
       - from_qbittorrent_template
       - qbittorrent_base_template
       - qbittorrent_delete_cleaner_template
+
+  #连接数管理
+  manage_conn:
+    disable: [seen, seen_info_hash, retry_failed]
+    from_qbittorrent_mod:
+      server_state: yes
+    accept_all: yes
+    if:
+      #当IO任务队列大于 100 时 增加50最大连接数，最小不低于 manage_conn: min
+      - 'server_state["queued_io_jobs"] > 100':
+          set:
+            step: -50
+      #当IO任务队列小于 20 时 增加50最大连接数，最大不高于 manage_conn: max
+      - 'server_state["queued_io_jobs"] < 20':
+          set:
+            step: 50
+    template:
+      - from_qbittorrent_template
+      - qbittorrent_base_template
+      - qbittorrent_manage_conn_template
+      #- show_entry_template
 
   #自动签到
   sign_in:
