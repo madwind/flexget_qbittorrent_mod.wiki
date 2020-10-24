@@ -101,7 +101,7 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
 | recheck_torrents | boolean | 如果保存路径上没有种子在正常做种，则重新校验种子，用于检测辅种跳检，将种子还原成0进度状态
 
 #### 连接数管理
-根据 entry['step'] 调整最大连接数，也许可以用来防止卡IO
+基于 当前连接数 + entry['step'] 设置最大连接数，最小不低于 min, 最大不高于 max，也许可以用来防止卡IO
 ```yml
     qbittorrent_mod:
       action:
