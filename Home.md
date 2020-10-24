@@ -162,10 +162,9 @@ templates:
   qbittorrent_manage_conn_template:
     qbittorrent_mod:
       action:
+        #基于 当前连接数 + step 设置最大连接数，最小不低于 min, 最大不高于 max
         manage_conn:
-          #最小连接数
           min: 100
-          #最大连接数
           max: 2000
 
   #删除
@@ -392,11 +391,11 @@ tasks:
       server_state: yes
     accept_all: yes
     if:
-      #当IO任务队列大于 100 时，基于 当前连接数 - 50 设置最大连接数，最小不低于 manage_conn: min
+      #当IO任务队列大于 100 时，设置step为-50
       - 'server_state["queued_io_jobs"] > 100':
           set:
             step: -50
-      #当IO任务队列小于 20 时，基于 当前连接数 + 50 设置最大连接数，，最大不高于 manage_conn: max
+      #当IO任务队列小于 20 时，设置step为-50
       - 'server_state["queued_io_jobs"] < 20':
           set:
             step: 50
