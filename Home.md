@@ -414,9 +414,10 @@ tasks:
     auto_sign_in:
       user-agent: '{? headers.user_agent ?}'
       #baidu ocr参数
-      aipocr_app_id: 'xxxxxxxxx'
-      aipocr_api_key: 'xxxxxxxxx'
-      aipocr_secret_key: 'xxxxxxxxx'
+      aipocr:
+        app_id: 'xxxxxxxxx'
+        api_key: 'xxxxxxxxx'
+        secret_key: 'xxxxxxxxx'
       #默认所有站点都获取未读消息
       sites:
         #已适配网站（查看ptsites/sites下站点）
