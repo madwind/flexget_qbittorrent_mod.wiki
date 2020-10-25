@@ -12,16 +12,16 @@
     qbittorrent_mod:
       action:
         add:
-          reject_on_dl_limit: 8388608 
-          reject_on_dl_speed: 6291456
           category: Rss
           autoTMM: true
+          reject_on:
+            bandwidth_limit: 13107200
+            dl_speed: 0.6
+            dl_limit: 8388608
 ```
 ##### 可用属性
 |Property | Type | Description
 -|-|-
-| reject_on_dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。取值范围应在 reject_on_dl_speed 与 dl_limit_on_succeeded 之间，否则可能会因为磁盘空间不足的自动限速低于reject_on_dl_speed时，拒绝失败。单位：Byte
-| reject_on_dl_speed | integer\|boolean | 当下载速度大于设定值时 拒绝新种子(设为 no 禁用) 。单位：Byte
 |savepath  | string | Download folder
 |cookie  | string | Cookie sent to download the .torrent file
 |category  | string | Category for the torrent
@@ -34,7 +34,13 @@
 |autoTMM  | bool | Whether Automatic Torrent Management should be used
 |sequentialDownload  | string | Enable sequential download. Possible values are true, false (default)
 |firstLastPiecePrio  | string | Prioritize download first last piece. Possible values are true, false (default)
-
+##### reject_on
+|Property | Type | Description
+-|-|-
+| bandwidth_limit| integer | 带宽限制 。单位：Byte
+| dl_speed | integer\|boolean\float | 整数：当下载速度大于设定值时 拒绝新种子(设为 no 禁用)  单位：Byte。
+小数（取值范围0.1-0.9）：使用 带宽 * dl_speed 设定拒绝种子的速度阈值，如 qBittorrent 已经限速，则 带宽 = qBittorrent 限速速度。
+| dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。（如设定值小于自动限速的最大值，可能会导致 dl_speed 拒绝失效，下例中为 10 GiB / 1800 = 5.69 MiB）单位：Byte
 #### 删除
 ```yml
     qbittorrent_mod:
@@ -48,7 +54,7 @@
             keep_disk_space: 10
             alt_dl_limit_on_succeeded: 0
             alt_dl_limit_on_succeeded: 8388608
-            dl_limit_interval: 900
+            dl_limit_interval: 1800
           cleaner:
             delete_files: true
 ```
