@@ -130,10 +130,13 @@ templates:
     qbittorrent_mod:
       action:
         add:
-          #当限速低于 8MiB 时 拒绝新种子
-          reject_on_dl_limit: 8388608 
-          #当下载速度大于 6MiB 时 拒绝新种子
-          reject_on_dl_speed: 6291456
+          reject_on:
+            #带宽
+            bandwidth_limit: 13107200
+            #当下载速度大于 bandwidth_limit * dl_speed 时 拒绝新种子
+            dl_speed: 0.6
+            #当限速低于 8MiB 时 拒绝新种子
+            dl_limit: 8388608
           #分类
           category: Rss
           #自动管理种子
@@ -314,12 +317,13 @@ tasks:
     qbittorrent_mod:
       action:
         add:
-          #忽略reject_on_dl_limit 始终添加
-          reject_on_dl_limit: no
-          #忽略reject_on_dl_speed 始终添加
-          reject_on_dl_speed: no
           #跳过校验
-          skip_checking: true
+          skip_checking: yes
+          reject_on:
+            #忽略dl_speed 始终添加
+            dl_speed: no
+            #忽略dl_limit 始终添加
+            dl_limit: no
     template:
       - qbittorrent_base_template
       - qbittorrent_add_template
@@ -391,14 +395,14 @@ tasks:
       server_state: yes
     accept_all: yes
     if:
-      #当IO任务队列大于 100 时，设置step为-50
-      - 'server_state["queued_io_jobs"] > 100':
-          set:
-            step: -50
-      #当IO任务队列小于 20 时，设置step为-50
+      #当IO任务队列小于 20 时，设置step为 +50
       - 'server_state["queued_io_jobs"] < 20':
           set:
             step: 50
+      #当IO任务队列大于 80 时，设置step为 -100
+      - 'server_state["queued_io_jobs"] > 80':
+          set:
+            step: -100
     template:
       - from_qbittorrent_template
       - qbittorrent_base_template
