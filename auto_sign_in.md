@@ -56,6 +56,13 @@ dmhy:
           cookie: 'xxxxxxx'
           # 五个字符以上签到留言
           comment: <comment>
+          ocr_config:
+            # 重试次数
+            retry: 10
+            # 最低识别字符数
+            char_count: 2
+            # 最低匹配分数
+            score: 50
 ```
 ### qbittorrent
 qbittorrent 信息获取
