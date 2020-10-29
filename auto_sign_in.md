@@ -60,7 +60,7 @@ dmhy:
             # 重试次数
             retry: 10
             # 最低识别字符数
-            char_count: 2
+            char_count: 3
             # 最低匹配分数
             score: 50
 ```
