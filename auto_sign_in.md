@@ -6,6 +6,8 @@
 
 统计信息生成图片需安装pandas matplotlib
 
+dmhy签到需要 baidu-aip fuzzywuzzy python-Levenshtein
+
 aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 ```yaml
     auto_sign_in:
