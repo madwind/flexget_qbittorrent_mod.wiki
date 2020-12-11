@@ -7,7 +7,7 @@
       entries:
         message: "Title: {{title}}"
         via:
-          - wechat_work:
+          - wecom:
               corp_id: <corp_id>
               corp_secret: <corp_secret>
               agent_id: <agent_id>
