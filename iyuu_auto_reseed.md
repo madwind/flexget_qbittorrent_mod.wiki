@@ -18,4 +18,4 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
             cookie: <cookie>
             user-agent: <user-agent>
 ```
-* hdcity 需要填写 cookie 与 user-agent
+* hdchina hdsky hdcity 需要填写 cookie 与 user-agent
