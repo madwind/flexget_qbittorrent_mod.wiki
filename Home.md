@@ -310,10 +310,10 @@ tasks:
         # abc456.cn
         abc456: xxxxxxxxxxxxxxxxxxxx
     accept_all: yes
-    #只拒绝相同url的种子
+    #只拒绝相同 torrent_info_hash 的种子
     seen:
       fields:
-        - url
+        - torrent_info_hash
     qbittorrent_mod:
       action:
         add:
