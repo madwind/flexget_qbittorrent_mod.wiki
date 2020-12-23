@@ -51,7 +51,7 @@
               - pt2
             delete_files: true
             keep_disk_space: 10
-            alt_dl_limit_on_succeeded: 0
+            dl_limit_on_succeeded: 0
             alt_dl_limit_on_succeeded: 8388608
             dl_limit_interval: 1800
           cleaner:
