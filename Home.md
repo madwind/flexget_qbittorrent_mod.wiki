@@ -42,10 +42,10 @@ qq群: 1128215750
 
 ### 系统需求
 - qBittorrent 4.1.4+
-- Flexget > 3.1.72(python-telegram-bot==12.8 brotli baidu-aip pillow pandas matplotlib fuzzywuzzy python-Levenshtein)
+- Flexget > 3.1.72(python-telegram-bot==12.8 brotli baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
 - Python > 3.8 
 
-### 测试环境（全docker环境）
+### docker环境
 - qBittorrent 4.2.5
 - Flexget 3.1.91 (python-telegram-bot==12.8 brotli baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
 - Python 3.9.1
