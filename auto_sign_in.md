@@ -14,6 +14,8 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
       user-agent: <user-agent>
       command_executor: <command_executor> #暂时无用
       max_workers: 4 #线程数
+      get_messages: yes #设为no跳过获取未读信息。默认yes
+      get_details: yes #设为no跳过获取统计。默认yes
       aipocr:
         app_id: <app_id>
         api_key: <api_key>
@@ -30,6 +32,10 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 但是也有因cookie过期太快，而改用模拟登陆的站点，如以下站点:
 ```yaml
       sites:
+        filelist:
+          login:
+            username: xxxxxxxx
+            password: xxxxxxxx
         hdpost:
           login:
             usernameOrEmail: xxxxxxxx
