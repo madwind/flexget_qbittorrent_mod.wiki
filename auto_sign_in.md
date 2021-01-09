@@ -12,7 +12,6 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
 ```yaml
     auto_sign_in:
       user-agent: <user-agent>
-      command_executor: <command_executor> #暂时无用
       max_workers: 4 #线程数
       get_messages: yes #设为no跳过获取未读信息。默认yes
       get_details: yes #设为no跳过获取统计。默认yes
