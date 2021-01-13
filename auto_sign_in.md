@@ -40,6 +40,8 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
             usernameOrEmail: xxxxxxxx
             password: xxxxxxxx
         ourbits:
+          # ourbits 在同时配置了cookie 和 login 时，会忽略login 使用cookie签到
+          cookie: xxxxxxxx
           login:
             username: xxxxxxxx
             password: xxxxxxxx
