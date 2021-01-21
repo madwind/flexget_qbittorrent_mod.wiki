@@ -13,7 +13,7 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
       iyuu: <token>
       passkeys:
         <site_name>: <passkey>
-        hdcity:
+        <site_name>: # hd hdarea hdchina hdsky hdcity
           cookie: <cookie>
 ```
-* hd hdarea hdchina hdsky hdcity 需要填写 cookie 与 user-agent
+* hd hdarea hdchina hdsky hdcity 需要填写 cookie
