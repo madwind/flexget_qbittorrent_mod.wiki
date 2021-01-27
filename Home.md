@@ -45,10 +45,6 @@ qq群: 1128215750
 - Flexget > 3.1.72(python-telegram-bot==12.8 brotli baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
 - Python > 3.8 
 
-### docker环境
-- qBittorrent 4.2.5
-- Flexget 3.1.91 (python-telegram-bot==12.8 brotli baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
-
 ### 安装插件
 - 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
 - 在Flexget的 config 文件夹下新建 plugins 文件夹
