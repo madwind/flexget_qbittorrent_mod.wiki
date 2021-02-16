@@ -7,6 +7,7 @@
       username: <username>
       password: <password>
       server_state: <boolean|string> # 生成带 server_state 的唯一entry
+      force_update: <boolean> #强制更新附加做种时间，tracker状态，默认 no
 ```
 #### 构造的entry属性列表
 生成带 server_state 的唯一entry
