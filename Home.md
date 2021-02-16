@@ -165,6 +165,15 @@ templates:
           min: 100
           max: 2000
 
+  # 根据tracker状态限制上传
+  qbittorrent_limit_upload_by_tracker_template:
+    qbittorrent_mod:
+      action:
+        limit_upload_by_tracker:
+          # 0为不限速，单位 byte
+          working: 0
+          not_working: 1
+
   #删除
   qbittorrent_delete_keeper_template:
     qbittorrent_mod:
@@ -403,6 +412,20 @@ tasks:
       - qbittorrent_base_template
       - qbittorrent_manage_conn_template
       #- show_entry_template
+
+  # 防白嫖
+  limit_upload_by_tracker:
+    disable: [seen, seen_info_hash, retry_failed]
+    if:
+      # 筛选添加时间大于 5分钟 的种子
+      - qbittorrent_added_on > now - timedelta(minutes=5): accept
+    from_qbittorrent_mod:
+      force_update: yes
+    accept_all: yes
+    template:
+      - from_qbittorrent_template
+      - qbittorrent_base_template
+      - qbittorrent_limit_upload_by_tracker_template
 
   #自动签到
   sign_in:
