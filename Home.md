@@ -420,6 +420,7 @@ tasks:
       # 筛选添加时间大于 5分钟 的种子
       - qbittorrent_added_on > now - timedelta(minutes=5): accept
     from_qbittorrent_mod:
+      # 强制重新获取trakcer状态
       force_update: yes
     accept_all: yes
     template:
