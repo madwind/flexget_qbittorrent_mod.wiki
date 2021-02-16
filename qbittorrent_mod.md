@@ -120,6 +120,21 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
 | min| integer | 最小连接数
 | max| integer | 最大连接数
 
+#### 根据tracker状态限速
+防白嫖
+```yml
+    qbittorrent_mod:
+      action:
+        limit_upload_by_tracker:
+          working: 0
+          not_working: 1
+```
+##### 可用属性
+|Property | Type | Description
+-|-|-
+| working| integer | tracker工作时限速，0为不限速 单位byte
+| not_working| integer | tracker不工作时限速，0为不限速 单位byte
+
 #### 暂停
 ```yml
     qbittorrent_mod:
