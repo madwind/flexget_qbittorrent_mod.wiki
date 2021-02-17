@@ -417,8 +417,8 @@ tasks:
   limit_upload_by_tracker:
     disable: [seen, seen_info_hash, retry_failed]
     if:
-      # 筛选添加时间大于 5分钟 的种子
-      - qbittorrent_added_on > now - timedelta(minutes=5): accept
+      # 筛选 不在暂停状态 且 添加时间大于 5分钟 的种子
+      - "'paused' not in qbittorrent_state and qbittorrent_added_on < now - timedelta(minutes=5)": accept
     from_qbittorrent_mod:
       # 强制重新获取trakcer状态
       force_update: yes
