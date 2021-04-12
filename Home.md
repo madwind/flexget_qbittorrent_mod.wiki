@@ -18,7 +18,7 @@ PS：提问前
 - 了解 yaml 语法
 - 了解 flexget rss订阅 基础用法
 - 清楚自己需要的功能
-- 看完wiki <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/home>
+- 看完wiki <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki>
 - 关于上述4个推荐项目，我懂的并不比你多，所以请不要问我
 
 口令: 115599
@@ -46,7 +46,7 @@ qq群: 1128215750
 - Python > 3.8 
 
 ### 安装插件
-- 下载插件 [releases](https://github.com/IvonWei/flexget_qbittorrent_mod/releases/latest/download/dist.zip)
+- 下载插件 [master](https://github.com/IvonWei/flexget_qbittorrent_mod/archive/refs/heads/master.zip) 
 - 在Flexget的 config 文件夹下新建 plugins 文件夹
 - 将所有的 .py 文件 与 ptsites 文件夹 解压至 plugins 下
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
