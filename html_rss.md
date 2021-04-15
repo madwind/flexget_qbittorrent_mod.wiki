@@ -29,7 +29,7 @@
 -|-|-
 | url| string | 种子列表页url
 | headers| dict | headers
-| params | string | 当下载速度大于设定值时 拒绝新种子(设为 no 禁用) 。单位：Byte|
+| params | string | 以"&"开头时使用字符串拼接构造下载连接，否则使用urljoin|
 | root_element_selector | string | css选择器，选中根列表元素，一般为tr
 | fields | dict | 生成entry属性，其中 title 和 url 是必选项
 
