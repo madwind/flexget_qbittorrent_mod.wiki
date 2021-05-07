@@ -25,6 +25,7 @@
 |savepath  | string | Download folder
 |cookie  | string | Cookie sent to download the .torrent file
 |category  | string | Category for the torrent
+|tags |	string	| Tags for the torrent, split by ','
 |skip_checking  | string | Skip hash checking. Possible values are true, false (default)
 |paused  | string | Add torrents in the paused state. Possible values are true, false (default)
 |root_folder  | string | Create the root folder. Possible values are true, false, unset (default)
@@ -38,7 +39,9 @@
 |Property | Type | Description
 -|-|-
 | bandwidth_limit| integer | 网络带宽（最大下载速度）。单位：Byte
-| dl_speed | integer\|boolean\float | boolean：设为 no 禁用<br>integer：当下载速度大于设定值时 单位：Byte。<br>float（取值范围0.1-0.9）：使用 带宽 * dl_speed 设定拒绝种子的速度阈值，如 qBittorrent 已经限速，则 带宽 = qBittorrent 限速速度。
+| dl_speed | integer\|boolean\float | boolean：设为 no 禁用<br>integer：当下载速度大于设定值时 单位：Byte。<br>float（取值范围0.1-0.9）：使用 带宽 * dl_speed 
+| all | boolean | 拒绝所有种子
+设定拒绝种子的速度阈值，如 qBittorrent 已经限速，则 带宽 = qBittorrent 限速速度。
 | dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。（如设定值小于自动限速的最大值，可能会导致 dl_speed 拒绝失效，下例中为 10 GiB / 1800 = 5.69 MiB）单位：Byte
 #### 删除
 ```yml
