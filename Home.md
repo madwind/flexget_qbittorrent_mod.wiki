@@ -41,8 +41,8 @@ qq群: 1128215750
 - qBittorrent-Web-API：<https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)>
 
 ### 系统需求
-- qBittorrent 4.1.4+
-- Flexget > 3.1.72(python-telegram-bot==12.8 brotli baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
+- qBittorrent 4.3.2+
+- Flexget > 3.1.115 (python-telegram-bot==12.8 baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
 - Python > 3.8 
 
 ### 安装插件
