@@ -132,6 +132,8 @@ templates:
             dl_speed: 0.6
             #当限速低于 8MiB 时 拒绝新种子
             dl_limit: 8388608
+            #设为yes可拒绝所有种子，一般清理数据库后使用防止添加未记录的老种
+            all: no
           #分类
           category: Rss
           #自动管理种子
@@ -321,6 +323,8 @@ tasks:
     qbittorrent_mod:
       action:
         add:
+          # 给辅种的种子打上 reseed 标签
+          tags: reseed
           #跳过校验
           skip_checking: yes
           reject_on:
@@ -328,6 +332,8 @@ tasks:
             dl_speed: no
             #忽略dl_limit 始终添加
             dl_limit: no
+            #忽略all 始终添加
+            all:no
     template:
       - qbittorrent_base_template
       - qbittorrent_add_template
@@ -338,8 +344,8 @@ tasks:
     priority: 2
     disable: [seen, seen_info_hash, retry_failed]
     if:
-      #选择进度100%、暂停状态、并且从未下载过数据，1小时内（防止停止任务后又重新开始）添加的的种子
-      - qbittorrent_state == 'pausedUP' and qbittorrent_downloaded == 0 and qbittorrent_added_on > now - timedelta(hours=1): accept
+      #选择进度100%、暂停状态、标记为 reseed 、1小时内（防止停止任务后又重新开始）添加的的种子
+      - qbittorrent_state == 'pausedUP' and 'reseed' in qbittorrent_tags and qbittorrent_added_on > now - timedelta(hours=1): accept
     template:
       - from_qbittorrent_template
       - qbittorrent_base_template
@@ -380,12 +386,17 @@ tasks:
   clean:
     priority: 5
     disable: [seen, seen_info_hash, retry_failed]
+    if:
+      # 清理 标记为 reseed 且 未下载完 且 不在校验状态的种子
+      - "'reseed' in qbittorrent_tags and not qbittorrent_completed == qbittorrent_total_size and 'checking' not in qbittorrent_state": accept
+    # 清理 tracker 信息匹配的种子
     regexp:
-      # 正则匹配 qbittorrent_tracker_msg 中的信息
       accept:
         - '[Tt]orrent not registered with this tracker'
         - 'Torrent banned'
         - 'Unregistered torrent'
+        - '006-种子尚未上传或者已经被删除'
+        - 'Torrent is not authorized for use on this tracker.'
       from: qbittorrent_tracker_msg
     template:
       - from_qbittorrent_template
@@ -515,4 +526,42 @@ tasks:
           free_space_on_disk: {{(server_state['free_space_on_disk']/1024/1024/1024)|int}} GiB
           {% endif %}
         via: *via_setting
+
+  #种子转移
+  transfer:
+    disable: [ seen, seen_info_hash, retry_failed ]
+    show_entry:
+      state: accepted
+      attribute:
+        - url
+    regexp:
+      accept:
+        # gazellegames 分类
+        - gazellegames:
+            set:
+              # file:/BT_backup/ 路径为被转移qbittorrent的BT_backup
+              # doker映射例子：/docker/qbittorrent2/config/data/qBittorrent/BT_backup/:/BT_backup
+              url: 'file:/BT_backup/{{torrent_info_hash}}.torrent'
+              #设置分类为被转移分类，需要手动先创建分类并指定路径
+              category: '{{qbittorrent_category}}'
+      from: qbittorrent_category
+    qbittorrent_mod:
+      host: qbittorrent1.example.com
+      port: 443
+      use_ssl: yes
+      username: xxxxxxxx
+      password: xxxxxxxx
+      action:
+        add:
+          skip_checking: yes
+          reject_on:
+            dl_speed: no
+            dl_limit: no
+            all: no
+    from_qbittorrent_mod:
+      host: qbittorrent2.example.com
+      port: 443
+      use_ssl: yes
+      username: xxxxxxxx
+      password: xxxxxxxx
 ```
