@@ -7,7 +7,7 @@
       username: <username>
       password: <password>
       server_state: <boolean|string> # 生成带 server_state 的唯一entry
-      force_update: <boolean> #强制更新 做种时间，分享率，tracker状态， 默认 no
+      force_update: <boolean> #强制更新 做种时间，分享率，tracker状态， 可选参数 正在上传的：'uploading'、正在上传或下载的：'active'、全部：'all', 所有参数都会强制更新限速为1 B/s的种子
 ```
 #### 构造的entry属性列表
 生成带 server_state 的唯一entry
