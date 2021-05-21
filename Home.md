@@ -333,7 +333,7 @@ tasks:
             #忽略dl_limit 始终添加
             dl_limit: no
             #忽略all 始终添加
-            all:no
+            all: no
     template:
       - qbittorrent_base_template
       - qbittorrent_add_template
