@@ -1,38 +1,31 @@
-## flexget_qbittorrent_mod
-首先推荐4个项目：
-- IYUUAutoReseed(辅种)
-- autoremove-torrents(删种)
-- flexget-nexusphp(筛选免费钟)
-- qiandao(签到)
+# flexget_qbittorrent_mod
 
-如果以上项目已经完全够用了，就不需要往下看了，pt吧内有很详尽的教程。用复杂的方式解决简单的需求并不值得。
+**为qBittorrent用户打造的FlexGet插件,支持删种/辅种/筛选免费种子/自动签到等功能**
 
-***
+---
+
+## 前言
+
 这原本是一个 Flexget 的 qBittorrent插件，因为懒得开新项目，已经变成大杂烩了
 
 这个大杂烩是为了实现我自己需求的全自动化，只为能用就好，并没有想着朝简单易用的方向发展。
 
-对插件使用有疑问，或者发现有BUG建议，欢迎来tg或者qq群找我。
+## 类似项目
 
-PS：提问前
-- 了解 yaml 语法
-- 了解 flexget rss订阅 基础用法
-- 清楚自己需要的功能
-- 看完wiki <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki>
-- 关于上述4个推荐项目，我懂的并不比你多，所以请不要问我
+> 如果以下项目已经完全够用了，就不需要往下看了，PT吧内有很详尽的教程。**用复杂的方式解决简单的需求并不值得。**
 
-口令: 115599
+- 辅种: [ledccn/IYUUAutoReseed](https://github.com/ledccn/IYUUAutoReseed)
+- 删种: [jerrymakesjelly/autoremove-torrents](https://github.com/jerrymakesjelly/autoremove-torrents)
+- 筛选免费种子: [Juszoe/flexget-nexusphp](https://github.com/Juszoe/flexget-nexusphp)
+- 自动签到: [binux/qiandao](https://github.com/binux/qiandao)
 
-tg: <https://t.me/flexget_qbittorrent_mod>
+## 功能
 
-qq群: 1128215750
-
-目前实现的功能有：
-- 下载、修改、删除种子：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/qbittorrent_mod>
-- 获取qbittorrent状态、种子列表: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent>
-- 辅种：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/iyuu_auto_reseed>
-- 自动签到、统计: <https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/auto_sign_in>
-- 企业微信消息推送：<https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/wecom>
+- [下载、修改、删除种子，动态调整连接数](https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/qbittorrent_mod)
+- [获取qbittorrent状态、种子列表](https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/from_qbittorrent)
+- [自动辅种](https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/iyuu_auto_reseed)
+- [自动签到、统计](https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/auto_sign_in)
+- [消息推送](https://github.com/IvonWei/flexget_qbittorrent_mod/wiki/wecom)
 
 参考：
 
@@ -41,28 +34,37 @@ qq群: 1128215750
 - qBittorrent-Web-API：<https://github.com/qbittorrent/qBittorrent/wiki/WebUI-API-(qBittorrent-4.1)>
 
 ### 系统需求
+
 - qBittorrent > 4.3.2
-- Flexget > 3.1.115 (python-telegram-bot==12.8 baidu-aip pillow pandas==1.0.5 matplotlib fuzzywuzzy python-Levenshtein pyppeteer pyppeteer_stealth)
-- Python > 3.8 
+- Flexget > 3.1.115 (python-telegram-bot==12.8 baidu-aip pillow pandas matplotlib fuzzywuzzy python-Levenshtein
+  pyppeteer pyppeteer_stealth)
+- Python > 3.8
 
 ### 安装插件
-- 下载插件 [master](https://github.com/IvonWei/flexget_qbittorrent_mod/archive/refs/heads/master.zip) 
+
+- 下载插件 [master](https://github.com/IvonWei/flexget_qbittorrent_mod/archive/refs/heads/master.zip)
 - 在Flexget的 config 文件夹下新建 plugins 文件夹
 - 将所有的 .py 文件 与 ptsites 文件夹 解压至 plugins 下
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
 
 ### flexget镜像(无插件)
+
 #### dockerhub
+
 - <https://hub.docker.com/r/madwind/flexget>
 
 #### 自建flexget镜像
-- 运行image-builder\build.sh 生成镜像，容器参数参考 image-builder\docker-compose.yml
+
+- 运行image-builder\build.sh 生成镜像
+
+#### 容器参数
 
 ```yaml
   flexget:
-    image: ivonwei/flexget
+    image: madwind/flexget
     container_name: flexget
     environment:
+      # 请保证密码足够复杂
       FG_WEBUI_PASSWD: 12nfo34ivc043iv9
       PUID: 1000
       PGID：1000
@@ -76,10 +78,11 @@ qq群: 1128215750
 ```
 
 ### 配置说明
+
 更多配置可以学习Flexget官方文档
 
-[config_example.yml](https://github.com/IvonWei/flexget_qbittorrent_mod/blob/master/config_example.yml)是我当前正在使用的配置，仅供参考
-
+项目中 [config_example.yml](https://github.com/IvonWei/flexget_qbittorrent_mod/blob/master/config_example.yml)
+是我当前正在使用的配置，仅供参考
 
 ```yaml
 web_server:
@@ -92,7 +95,7 @@ variables:
   headers:
     user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/83.0.4103.61 Safari/537.36'
   # "&" 设置锚点, "*" 引用锚点
-  via: &via_setting 
+  via: &via_setting
     - wechat_work:
         corp_id: 'xxxxxxxx'
         #小程序secret
@@ -138,7 +141,7 @@ templates:
           category: Rss
           #自动管理种子
           autoTMM: yes
-  
+
   #修改
   qbittorrent_modify_template:
     qbittorrent_mod:
@@ -207,20 +210,20 @@ templates:
             delete_files: yes
 
 schedules:
-  - tasks: [xxxx, xxxx, rss_download]
+  - tasks: [ xxxx, xxxx, rss_download ]
     interval:
       #1分钟
       minutes: 1
 
-  - tasks: [reseed, resume, delete, modify, clean]
+  - tasks: [ reseed, resume, delete, modify, clean ]
     interval:
       minutes: 5
 
-  - tasks: [xxxxx]
+  - tasks: [ xxxxx ]
     interval:
       minutes: 10
 
-  - tasks: [sign_in, warner]
+  - tasks: [ sign_in, warner ]
     schedule:
       #8点到23点 每小时执行一次
       hour: 8-23/1
@@ -241,10 +244,10 @@ tasks:
         - CCTV
       from: title
     #基础+添加种子（模板配置会自动合并）
-    template: 
+    template:
       - qbittorrent_base_template
       - qbittorrent_add_template
-  
+
   rss2:
     # 相同过滤条件的rss可以放到一个inputs下
     inputs:
@@ -254,7 +257,7 @@ tasks:
     accept_all: yes
     template:
       - qbittorrent_base_template
-      - qbittorrent_add_template    
+      - qbittorrent_add_template
 
   pt3:
     #网页获取下载数据 需要有css选择器知识 以下是打开碟片的置顶种子设置
@@ -292,7 +295,7 @@ tasks:
     #如果promotion带有 Free则接受
     if:
       - promotion in ['Free']: accept
-    template: 
+    template:
       - qbittorrent_base_template
       - qbittorrent_add_template
 
@@ -342,7 +345,8 @@ tasks:
   #自动开始
   resume:
     priority: 2
-    disable: [seen, seen_info_hash, retry_failed]
+    # 官方disable插件 禁用内置的记录 重试插件(禁用 history 可大幅度减小数据库占用空间)
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     if:
       #选择进度100%、暂停状态、标记为 reseed 、1小时内（防止停止任务后又重新开始）添加的的种子
       - qbittorrent_state == 'pausedUP' and 'reseed' in qbittorrent_tags and qbittorrent_added_on > now - timedelta(hours=1): accept
@@ -355,7 +359,7 @@ tasks:
   delete:
     priority: 3
     #官方插件：disable 关闭任务记录 失败重试
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     #官方插件： if 过滤器
     if:
       #参考entry属性列表
@@ -365,17 +369,17 @@ tasks:
       - qbittorrent_state == 'missingFiles' or (qbittorrent_state in ['pausedDL'] and qbittorrent_completed == 0): accept
       #如种子的tag带有 pt1 并且做种时间小于48小时则拒绝 v0.2.9新增:seeding_time share_ratio属性
       - "'pt1' in qbittorrent_tags and qbittorrent_seeding_time<48*60*60": reject
-   #官方sort_by插件：按最后活动时间从早到晚排序 优先删除
-   sort_by: qbittorrent_last_activity
-   template:
+    #官方sort_by插件：按最后活动时间从早到晚排序 优先删除
+    sort_by: qbittorrent_last_activity
+    template:
       - from_qbittorrent_template
-      - qbittorrent_base_template      
+      - qbittorrent_base_template
       - qbittorrent_delete_keeper_template
 
   #修改种子信息
   modify:
     priority: 4
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     accept_all: yes
     template:
       - from_qbittorrent_template
@@ -385,7 +389,7 @@ tasks:
   #清理种子
   clean:
     priority: 5
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     if:
       # 清理 标记为 reseed 且 未下载完 且 不在校验状态的种子
       - "'reseed' in qbittorrent_tags and not qbittorrent_completed == qbittorrent_total_size and 'checking' not in qbittorrent_state": accept
@@ -405,7 +409,7 @@ tasks:
 
   #连接数管理
   manage_conn:
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     from_qbittorrent_mod:
       server_state: yes
     accept_all: yes
@@ -426,7 +430,7 @@ tasks:
 
   # 防白嫖
   limit_upload_by_tracker:
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     if:
       # 筛选 不在暂停状态 且 添加时间大于 5分钟 的种子
       - "'paused' not in qbittorrent_state and qbittorrent_added_on < now - timedelta(minutes=5)": accept
@@ -485,12 +489,12 @@ tasks:
           {%- endif -%}
         via:
           - wechat_work:
-             corp_id: 'xxxxxxxxxxxxx'
-             corp_secret: 'xxxxxxxxxxxxxxx'
-             agent_id: 'xxxxxxxxxxxxxxxx'
-             to_user: 'xxxxxxxxxxxxxxx'
-             #发送统计图片
-             image: 'details_report.png'
+              corp_id: 'xxxxxxxxxxxxx'
+              corp_secret: 'xxxxxxxxxxxxxxx'
+              agent_id: 'xxxxxxxxxxxxxxxx'
+              to_user: 'xxxxxxxxxxxxxxx'
+              #发送统计图片
+              image: 'details_report.png'
           - telegram:
               bot_token: xxxxxxxxxxx
               recipients:
@@ -498,7 +502,7 @@ tasks:
 
   #服务器状态预警
   warner:
-    disable: [seen, seen_info_hash, retry_failed]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     from_qbittorrent_mod:
       # 生成带 server_state 的唯一entry, 并设置 title 为 'qBittorrent Server State'
       server_state: 'qBittorrent Server State'
@@ -529,7 +533,7 @@ tasks:
 
   #种子转移
   transfer:
-    disable: [ seen, seen_info_hash, retry_failed ]
+    disable: [ seen, seen_info_hash, retry_failed, history ]
     show_entry:
       state: accepted
       attribute:
