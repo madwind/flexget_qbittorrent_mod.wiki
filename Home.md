@@ -155,9 +155,12 @@ templates:
         modify:
           #根据tracker添加种子标签
           tag_by_tracker: yes
-          #批量替换tracker 例如把http替换成https (需要完全匹配)
+          #批量替换tracker
           replace_trackers:
-            'http://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx': 'https://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx'
+            #http替换成https
+            'http://tracker.pt1.com/': 'https://tracker.pt1.com/'
+            #删除匹配到的tracker
+            'http://tracker6.pt1.com/': no
 
   #恢复
   qbittorrent_resume_template:
