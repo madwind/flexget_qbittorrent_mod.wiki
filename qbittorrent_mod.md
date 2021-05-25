@@ -87,13 +87,13 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
         modify:
           tag_by_tracker: yes
           replace_trackers:
-            'http://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx': 'https://tracker.pt1.com/announce.php?passkey=xxxxxxxxxxxxxx'
+            'http://tracker.pt1.com/': 'https://tracker.pt1.com/'
 ```
 ##### 可用属性
 |Property | Type | Description
 -|-|-
 | tag_by_tracker | boolean | 提取tracker主域名，为种子添加标签
-| replace_trackers | map | 替换tracker（value 为 False 时 则删除tracker）
+| replace_trackers | map | 从tracker开始处匹配key，并把匹配到的部分替换为value（value 为 False 时 则删除tracker）
 
 #### 恢复
 ```yml
