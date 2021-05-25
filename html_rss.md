@@ -7,9 +7,8 @@
 ```yml
     html_rss:
       url: <url>
-      headers:
-        cookie: <cookie>
-        user-agent: <user-agent>
+      user-agent: <user-agent>
+      cookie: <cookie>
       params: <params>
       root_element_selector: <root_element_selector>
       fields:
@@ -27,8 +26,9 @@
 ##### 可用属性
 |Property | Type | Description
 -|-|-
-| url| string | 种子列表页url
-| headers| dict | headers
+| url | string | 种子列表页url
+| user-agent | string | user-agent
+| cookie | string | cookie
 | params | string | 以"&"开头时使用字符串拼接构造下载连接，否则使用urljoin|
 | root_element_selector | string | css选择器，选中根列表元素，一般为tr
 | fields | dict | 生成entry属性，其中 title 和 url 是必选项
