@@ -107,6 +107,12 @@ variables:
         bot_token: xxxxxxxx
         recipients:
           - username: 'xxxxxxxx'
+  sites: &sites_setting
+    # auto_sin_in 已适配网站（查看ptsites/sites下站点）
+    pt1: 'xxxxxxxxxxxxx'
+    pt2:
+      cookie: 'xxxxxxxxxxxxx'
+    pt3: 'xxxxxxxxxxxxx'
 
 templates:
   #从qBittorrent获取数据
@@ -263,10 +269,8 @@ tasks:
     #网页获取下载数据 需要有css选择器知识 以下是打开碟片的置顶种子设置
     html_rss:
       url: https://pt3.com/torrents.php
-      headers:
-        cookie: 'xxxxxxxxxxxxxxxxxx'
-        user-agent: '{? headers.user_agent ?}'
-      #用于下载种子时的附件信息 v0.3.2 修改
+      user-agent: '{? headers.user_agent ?}'
+      cookie: '{? sites.pt3 ?}'
       #以 "&" 开头时附加在下载链接之后，否则使用 urljoin 方式拼接
       params: '&passkey=xxxxxxxxxxxxx'
       #组件选择器
@@ -311,6 +315,7 @@ tasks:
     iyuu_auto_reseed:
       #IYUU token 获取方法请查阅顶部介绍的 IYUUAutoReseed 项目
       iyuu: xxxxxxxxxxxxxxxxxxxx
+      user-agent: '{? headers.user_agent ?}'
       #站点密钥
       passkeys:
         #key: 站点域名包含字符串 value:密钥
@@ -318,6 +323,9 @@ tasks:
         pt123: xxxxxxxxxxxxxxxxxxxx
         # abc456.cn
         abc456: xxxxxxxxxxxxxxxxxxxx
+        # pt3.edu.cn
+        pt3:
+          cookie: '{? sites.pt2.cookie ?}'
     accept_all: yes
     #只拒绝相同 torrent_info_hash 的种子
     seen:
@@ -452,9 +460,7 @@ tasks:
         api_key: 'xxxxxxxxx'
         secret_key: 'xxxxxxxxx'
       #默认所有站点都获取未读消息
-      sites:
-        #已适配网站（查看ptsites/sites下站点）
-        1ptba: 'xxxxxxxxxxxxx'
+      sites: *sites_setting
     accept_all: yes
     retry_failed:
       retry_time_multiplier: no
@@ -495,8 +501,10 @@ tasks:
               to_user: 'xxxxxxxxxxxxxxx'
               #发送统计图片
               image: 'details_report.png'
-          - telegram:
+          - telegram_mod:
               bot_token: xxxxxxxxxxx
+              #发送统计图片
+              image: 'details_report.png'
               recipients:
                 - username: 'xxxxxxxxxxx'
 
@@ -534,10 +542,12 @@ tasks:
   #种子转移
   transfer:
     disable: [ seen, seen_info_hash, retry_failed, history ]
-    show_entry:
-      state: accepted
-      attribute:
-        - url
+    from_qbittorrent_mod:
+      host: qbittorrent2.example.com
+      port: 443
+      use_ssl: yes
+      username: xxxxxxxx
+      password: xxxxxxxx
     regexp:
       accept:
         # gazellegames 分类
@@ -562,10 +572,8 @@ tasks:
             dl_speed: no
             dl_limit: no
             all: no
-    from_qbittorrent_mod:
-      host: qbittorrent2.example.com
-      port: 443
-      use_ssl: yes
-      username: xxxxxxxx
-      password: xxxxxxxx
+    show_entry:
+      state: accepted
+      attribute:
+        - url
 ```
