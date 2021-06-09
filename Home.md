@@ -337,7 +337,7 @@ tasks:
     qbittorrent_mod:
       action:
         add:
-          # 给辅种的种子打上 reseed 标签
+          # 给辅种的种子打上 reseed 标签 (需预先手动添加一个 reseed 标签，截至 qb 4.3.5， qb使用不存在的tag作为add参数时，会导致webui出错)
           tags: reseed
           #跳过校验
           skip_checking: yes
