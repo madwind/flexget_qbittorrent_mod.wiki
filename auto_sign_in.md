@@ -69,6 +69,17 @@ dmhy:
             # 最低匹配分数
             score: 50
 ```
+```
+gazellegames:
+```yaml
+      sites:
+        gazellegames:
+          cookie: 'xxxxxxx'
+          # api key 需要pm 管理申请 (如未申请 api key 请删除该项)
+          key: 'xxxxxxx'
+          # 用户名 (如未申请 api key 请删除该项)
+          name: 'xxxxxxx'
+```
 ### qbittorrent
 qbittorrent 信息获取
 ```yaml
