@@ -69,7 +69,6 @@ dmhy:
             # 最低匹配分数
             score: 50
 ```
-```
 gazellegames:
 ```yaml
       sites:
