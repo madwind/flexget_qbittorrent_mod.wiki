@@ -35,7 +35,7 @@
 
 ### 系统需求
 
-- qBittorrent > 4.3.8
+- qBittorrent > 4.3.2
 - Flexget > 3.1.135 (python-telegram-bot==12.8 baidu-aip pillow pandas matplotlib fuzzywuzzy python-Levenshtein
   pyppeteer pyppeteer_stealth)
 - Python > 3.8
