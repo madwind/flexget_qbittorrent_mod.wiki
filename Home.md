@@ -47,7 +47,7 @@
 - 将所有的 .py 文件 与 ptsites 文件夹 解压至 plugins 下
 - 若启用了Web-UI或守护进程，则重启flexget重新加载配置
 
-### flexget镜像(无插件)
+### flexget镜像(无插件) 二选一即可
 
 #### dockerhub
 
