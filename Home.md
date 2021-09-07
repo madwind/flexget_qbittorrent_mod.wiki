@@ -49,11 +49,11 @@
 
 ### flexget镜像(无插件) 二选一即可
 
-#### dockerhub
+#### 1.dockerhub
 
 - <https://hub.docker.com/r/madwind/flexget>
 
-#### 自建flexget镜像
+#### 2.自建flexget镜像
 
 - <https://github.com/madwind/Docker-flexget>
 - 运行image-builder\build.sh 生成镜像
