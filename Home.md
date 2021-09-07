@@ -55,6 +55,7 @@
 
 #### 自建flexget镜像
 
+- <https://github.com/madwind/Docker-flexget>
 - 运行image-builder\build.sh 生成镜像
 
 #### 容器参数
