@@ -474,7 +474,8 @@ tasks:
         - title
     notify:
       task:
-        always_send: false
+        # 保证失败消息发送
+        always_send: true
         message: |+
           {%- if task.accepted -%}
           {%- for group in task.accepted|groupby('task') -%}
