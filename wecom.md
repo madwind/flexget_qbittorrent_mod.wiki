@@ -14,7 +14,38 @@
               to_user: <to_user>
               image: 'details_report.png' #发送 config 目录 下的 details_report.png 图片
 ```
-
+json模式： <https://work.weixin.qq.com/api/doc/90000/90135/90236>
+图文消息示例
+```yml
+    set:
+      image_url: https://alifei01.cfp.cn/creative/vcg/800/new/VCG41N1210205351.jpg
+    notify:
+      entries:
+        message: |+
+          {
+             "touser" : "xxxxxxxx",
+             "msgtype" : "news",
+             "agentid" : xxxxxxxx,
+             "news" : {
+                 "articles":[
+                     {
+                         "title" : "中秋节礼品领取",
+                         "description" : "今年中秋节公司有豪礼相送",
+                         "picurl": "{{image_url}}"
+                      }
+                 ]
+             },
+             "safe":0,
+             "enable_id_trans": 0,
+             "enable_duplicate_check": 0,
+             "duplicate_check_interval": 1800
+          }
+        via:
+          - wecom:
+              corp_id: 'xxxxxxxx'
+              corp_secret: 'xxxxxxxx'
+              type: json
+```
 ## telegram_mod
 基于官方telegram插件修改，添加消息过长自动分割，发送统计图
 ```yml
