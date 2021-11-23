@@ -45,6 +45,8 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
           login:
             username: xxxxxxxx
             password: xxxxxxxx
+            #二次验证, 扫描二维码得到文本 otpauth://totp/*****:****?secret=[secret_key]&issuer=***** (只取[secret_key]部分)
+            secret_key: <secret_key>
         m-team:
           login:
             username: 'xxxxxxxx'
