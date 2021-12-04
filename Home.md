@@ -132,6 +132,14 @@ templates:
 
   #添加
   qbittorrent_add_template:
+    # 批量替换tracker
+    modify_trackers:
+      # 自定义属性名
+      - http2https:
+         # 查找 "http://"
+         from: http://
+         # 替换为 "http://"
+         to: https://
     qbittorrent_mod:
       action:
         add:
@@ -148,15 +156,18 @@ templates:
           category: Rss
           #自动管理种子
           autoTMM: yes
+          # 根据tracker添加种子标签
+          tag_by_tracker: yes
 
-  #修改
+
+  # 修改
   qbittorrent_modify_template:
     qbittorrent_mod:
       action:
         modify:
-          #根据tracker添加种子标签
+          # 根据tracker添加种子标签
           tag_by_tracker: yes
-          #批量替换tracker
+          # 批量替换tracker
           replace_trackers:
             #http替换成https
             'http://tracker.pt1.com/': 'https://tracker.pt1.com/'
