@@ -13,7 +13,8 @@
       action:
         add:
           category: Rss
-          autoTMM: true
+          autoTMM: yes
+          tag_by_tracker: yes
           reject_on:
             bandwidth_limit: 13107200
             dl_speed: 0.6
@@ -36,6 +37,8 @@
 |autoTMM  | bool | Whether Automatic Torrent Management should be used
 |sequentialDownload  | string | Enable sequential download. Possible values are true, false (default)
 |firstLastPiecePrio  | string | Prioritize download first last piece. Possible values are true, false (default)
+|tag_by_tracker | boolean | 根据tracker添加种子标签, 会与 tags 合并添加
+
 ##### reject_on
 |Property | Type | Description
 -|-|-
