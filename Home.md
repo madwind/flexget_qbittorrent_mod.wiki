@@ -153,8 +153,8 @@ templates:
             tag_by_tracker: yes
             # 特定 traker 使用不同配置
             specific_trackers:
-              # tracker 主域名
-              - tracker_name:
+              # 覆盖 pt1 的 add 参数
+              - pt1:
                   # 覆盖上传限制
                   upLimit: 13107200
           # 种子拒绝判断
