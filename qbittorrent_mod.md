@@ -14,14 +14,18 @@
         add:
           category: Rss
           autoTMM: yes
-          tag_by_tracker: yes
+          tracker_options:
+            tag_by_tracker: yes
+            specific_trackers:
+              - tracker_name:
+                  upLimit: 13107200
           reject_on:
             bandwidth_limit: 13107200
             dl_speed: 0.6
             dl_limit: 8388608
             remember: yes
 ```
-##### 可用属性
+##### <a>可用属性</a>
 |Property | Type | Description
 -|-|-
 |savepath  | string | Download folder
@@ -47,6 +51,14 @@
 | dl_limit | integer\|boolean | 当前限速低于设定值时 拒绝新种子(设为 no 禁用) 。（如设定值小于自动限速的最大值，可能会导致 dl_speed 拒绝失效，下例中为 10 GiB / 1800 = 5.69 MiB）单位：Byte
 | all | boolean | 拒绝所有种子
 | remember | boolean | 记住拒绝过的种子 默认: yes
+
+##### tracker_options
+|Property | Type | Description
+-|-|-
+| tag_by_tracker | boolean |  根据 tracker 添加 tag
+| specific_trackers | array | 对匹配的 tracker_name 覆盖配置，示例例中为 覆盖 upLimit ,其他属性参考 [可用属性](#可用属性)
+
+
 #### 删除
 ```yml
     qbittorrent_mod:
