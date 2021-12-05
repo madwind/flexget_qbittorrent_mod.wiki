@@ -143,6 +143,21 @@ templates:
     qbittorrent_mod:
       action:
         add:
+          #分类
+          category: Rss
+          #自动管理种子
+          autoTMM: yes
+          # 根据 trakcer 选择操作
+          tracker_options:
+            # 根据 trakcer 添加 tag
+            tag_by_tracker: yes
+            # 特定 traker 使用不同配置
+            specific_trackers:
+              # tracker 主域名
+              - tracker_name:
+                  # 覆盖上传限制
+                  upLimit: 13107200
+          # 种子拒绝判断
           reject_on:
             #带宽
             bandwidth_limit: 13107200
@@ -152,13 +167,6 @@ templates:
             dl_limit: 8388608
             #设为yes可拒绝所有种子，一般清理数据库后使用防止添加未记录的老种
             all: no
-          #分类
-          category: Rss
-          #自动管理种子
-          autoTMM: yes
-          # 根据tracker添加种子标签
-          tag_by_tracker: yes
-
 
   # 修改
   qbittorrent_modify_template:
