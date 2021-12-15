@@ -16,5 +16,8 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
         <site_name>: <passkey>
         <site_name>: # hd hdarea hdchina hdsky hdcity hdhome pthome hddolby
           cookie: <cookie>
+        <site_name>: # hdpost
+          rsskey: <rsskey>
 ```
 * hd hdarea hdchina hdsky hdcity hdhome pthome hddolby 需要填写 cookie
+* hdpost 需要填写 rsskey
