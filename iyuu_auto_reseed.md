@@ -10,6 +10,13 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
 
 ```yaml
     iyuu_auto_reseed:
+      from: # 设置来源 支持 from_qbittorrent_mod, from_transmission, from_deluge
+        from_qbittorrent_mod:
+          host: xxxx
+          port: xxxx
+          username: xxxx
+          password: xxxx
+      to: 'transmission' #设置输出格式 支持 'qbittorrent_mod', 'transmission', 'deluge' 必须和最后输出客户端一致，未设置时默认与来源相同，示例为从qbittorrent获取种子 输出至tranmission辅种
       iyuu: <token>
       limit: 2 #限制每次任务单站点返回2个辅种
       passkeys:
