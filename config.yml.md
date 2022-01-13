@@ -251,12 +251,12 @@ tasks:
   reseed:
     #优先级 1
     priority: 1
-    #插件优先级
-    plugin_priority:
-      #数字越大执行越早，先从from_qbittorrent_mod获取种子，再执行iyuu_auto_reseed
-      from_qbittorrent_mod: 250
-      iyuu_auto_reseed: 240
     iyuu_auto_reseed:
+      # 设置种子来源
+      from: 
+        from_qbittorrent_mod: *qbittorrent_setting
+      # 设置输出客户端类型
+      to: qbittorrent_mod
       #IYUU token 获取方法请查阅顶部介绍的 IYUUAutoReseed 项目
       iyuu: xxxxxxxxxxxxxxxxxxxx
       user-agent: '{? headers.user_agent ?}'
@@ -292,7 +292,6 @@ tasks:
     template:
       - qbittorrent_base_template
       - qbittorrent_add_template
-      - from_qbittorrent_template
 
   #自动开始
   resume:
