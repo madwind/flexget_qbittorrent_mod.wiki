@@ -6,8 +6,6 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
 
 第一次使用 Iyuu 需在 <http://api.iyuu.cn/docs.php?service=App.Api.Bind&detail=1&type=fold> 绑定登陆
 
-需配合 from_qbittorrent_mod 获取种子信息，并保证 from_qbittorrent_mod 执行优先级高于 iyuu_auto_reseed
-
 ```yaml
     iyuu_auto_reseed:
       from: # 设置来源 支持 from_qbittorrent_mod, from_transmission, from_deluge
