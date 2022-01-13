@@ -14,9 +14,14 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
           port: xxxx
           username: xxxx
           password: xxxx
-      to: 'transmission' #设置输出格式 支持 'qbittorrent_mod', 'transmission', 'deluge' 必须和最后输出客户端一致，未设置时默认与来源相同，示例为从qbittorrent获取种子 输出至tranmission辅种
+      # 设置输出格式 支持 'qbittorrent_mod', 'transmission', 'deluge'
+      # 必须和最后输出客户端一致，未设置时默认与来源相同，示例为从qbittorrent获取种子 输出至tranmission辅种
+      to: 'transmission'
       iyuu: <token>
       limit: 2 #限制每次任务单站点返回2个辅种
+      user-agent: <user-agent>
+      # 显示返回辅种的详细信息
+      show_detail: yes
       passkeys:
         <site_name>: <passkey>
         <site_name>: # hd hdarea hdchina hdsky hdcity hdhome pthome hddolby
