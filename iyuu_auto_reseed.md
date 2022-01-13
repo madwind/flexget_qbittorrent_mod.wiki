@@ -14,8 +14,8 @@ IYUUAutoReseed：<https://github.com/ledccn/IYUUAutoReseed>
           port: xxxx
           username: xxxx
           password: xxxx
-      # 设置输出格式 支持 'qbittorrent_mod', 'transmission', 'deluge'
-      # 必须和最后输出客户端一致，未设置时默认与来源相同，示例为从qbittorrent获取种子 输出至tranmission辅种
+      # 设置输出格式类型 支持 'qbittorrent_mod', 'transmission', 'deluge'
+      # 必须和最后输出客户端类型一致，未设置时默认与来源类型相同，示例为从 qbittorrent 获取种子 输出至 tranmission 辅种
       to: 'transmission'
       iyuu: <token>
       limit: 2 #限制每次任务单站点返回2个辅种
