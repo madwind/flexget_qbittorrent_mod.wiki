@@ -9,6 +9,7 @@
         via:
           - wecom:
               corp_id: <corp_id>
+              # 小程序secret
               corp_secret: <corp_secret>
               agent_id: <agent_id>
               to_user: <to_user>
