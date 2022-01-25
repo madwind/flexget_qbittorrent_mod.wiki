@@ -271,8 +271,10 @@ tasks:
         pt3:
           cookie: '{? sites.pt2.cookie ?}'
     accept_all: yes
-    #只拒绝相同 torrent_info_hash 的种子
     seen:
+      # 本地模式 只参考本任务的seen
+      local: yes
+      # 只拒绝相同 torrent_info_hash 的种子
       fields:
         - torrent_info_hash
     qbittorrent_mod:
