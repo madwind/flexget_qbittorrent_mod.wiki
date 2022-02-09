@@ -129,6 +129,12 @@ templates:
           working: 0
           not_working: 1
 
+  # 刷新 tracker 状态
+  qbittorrent_refresh_tracker_template:
+    qbittorrent_mod:
+      action:
+          refresh_tracker: yes
+
   #删除
   qbittorrent_delete_keeper_template:
     qbittorrent_mod:
@@ -165,7 +171,7 @@ schedules:
       #1分钟
       minutes: 1
 
-  - tasks: [ reseed, resume, delete, modify, clean ]
+  - tasks: [ reseed, resume, delete, modify, clean, refresh_tracker ]
     interval:
       minutes: 5
 
@@ -395,6 +401,23 @@ tasks:
       - from_qbittorrent_template
       - qbittorrent_base_template
       - qbittorrent_limit_upload_by_tracker_template
+
+  # 刷新 tracker 状态
+  refresh_tracker:
+    disable: [ seen, seen_info_hash, retry_failed, history ]
+    if:
+        # 刷选限速为 1 的种子
+      - qbittorrent_up_limit == 1:
+          regexp:
+            accept:
+              # 刷新 tracker_msg 为以下值的 tracker 状态（通过两次修改重新连接trakcer服务器）
+              - 'skipping tracker announce \(unreachable\)'
+              - 'unsupported URL protocol'
+            from: qbittorrent_tracker_msg
+    template:
+      - from_qbittorrent_template
+      - qbittorrent_base_template
+      - qbittorrent_refresh_tracker_template
 
   #自动签到
   sign_in:
