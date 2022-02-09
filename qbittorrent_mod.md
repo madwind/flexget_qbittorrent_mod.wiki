@@ -154,6 +154,19 @@ cleaner模式下 只会删除匹配到的种子，就算 delete_files 为真，�
 | working| integer | tracker工作时限速，0为不限速 单位byte
 | not_working| integer | tracker不工作时限速，0为不限速 单位byte
 
+#### 刷新trakcer状态
+
+```yml
+    qbittorrent_mod:
+      action:
+        refresh_tracker: yes
+```
+
+##### 可用属性
+|Property | Type | Description
+-|-|-
+| refresh_tracker | boolean | 刷新trakcer状态，通过修改 tracker 刷新状态
+
 #### 暂停
 ```yml
     qbittorrent_mod:
