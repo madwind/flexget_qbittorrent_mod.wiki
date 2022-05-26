@@ -21,6 +21,18 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
         <site_name>: <cookie>
 ```
 ### 已适配站点
+当前例子 config.yml 将 sites 配置在 variables 下，是无法在 webui 中获得自动补全的好处的。所以不熟悉的时候可以直接配置在
+
+```yaml
+tasks:
+  sign_in:
+    auto_sign_in:
+      sites:
+       # 直接配置在插件之下以获得自动补全
+       1ptba: xxxxxxxx
+```
+
+### 一些格式
 如 ptsites.sites 目录下存在需要的站点 只需配置相应的 主域名: cookie，例：
 ```yaml
       sites:
@@ -34,7 +46,7 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
             username: xxxxxxxx
             password: xxxxxxxx
         ourbits:
-          # ourbits 在同时配置了cookie 和 login 时，会忽略login 使用cookie签到
+          # 在同时配置了cookie 和 login 时，会忽略login 使用cookie签到
           cookie: xxxxxxxx
           login:
             username: xxxxxxxx
@@ -76,9 +88,7 @@ gazellegames:
       sites:
         gazellegames:
           cookie: 'xxxxxxx'
-          # api key 需要pm 管理申请 (如未申请 api key 请删除该项)
           key: 'xxxxxxx'
-          # 用户名 (如未申请 api key 请删除该项)
           name: 'xxxxxxx'
 ```
 ### qbittorrent
@@ -107,227 +117,59 @@ qbittorrent 信息获取
 
 生成的 统计信息 保存在 plugins 目录下 details_report.png
 
-### 适配
-```py
-import re
-from urllib.parse import urljoin
+### 执行流程（适配）：
+ptsites/executor.py 作为任务调度器
 
-from flexget.utils.soup import get_soup
+具体实现类名必须为 MainClass 至少继承于 SignIn
 
-from ..schema.site_base import SignState, Work, NetworkState
-from ..schema.unit3d import Unit3D
-from ..utils.net_utils import NetUtils
+#### 1. 生成 schema: 
+executor.build_sign_in_schema() 
 
-"""
-类名必须为 MainClass, 站点名用文件名区别，继承于 ptsites.schema.site_base
-NexusPHP子类: 签到页面: AttendanceHR, 答题: BakatestHR, 访问: VisitHR, 无HR版本：Attendance, Bakatest, Visit
-"""
-class MainClass(Unit3D):
-    URL = 'https://pt.abc.com'
-    """
-    用户等级
-    name: uploaded, downloaded, share_ratio, points, days
-    需保证所有数组长度一致, 即使数值相同
-    value: [(保号), 毕业]
-    uploaded, downloaded 单位 byte
-    """
-    USER_CLASSES = {
-        'uploaded': [10000000, 10000000], # 可选
-        'downloaded': [1099511627776, 16492674416640], # 可选
-        'share_ratio': [3.05, 4.55], # 可选
-        'points': [100, 200] # 可选
-        'days': [280, 700] # 可选
-    }
+遍历 ptsites/sites 下所有 moudle, 调用 moudle 中 MainClass.build_sign_in_schema()
 
-    """
-    构造flexget auto_sign_in 配置
-    """
-    @classmethod
-    def build_sign_in_schema(cls):
-        return {
-            cls.get_module_name(): {
-                'type': 'object',
-                'properties': {
-                    'cookie': {'type': 'string'},
-                    'login': {
-                        'type': 'object',
-                        'properties': {
-                            'username': {'type': 'string'},
-                            'password': {'type': 'string'}
-                        },
-                        'additionalProperties': False
-                    }
-                },
-                'additionalProperties': False
-            }
-        }
+#### 2. 生成 entry
+executor.build_sign_in_entry() 
 
-    """
-    构造flexget iyuu 配置
-    """
-    @classmethod
-    def build_reseed_schema(cls):
-        return {
-            cls.get_module_name(): {
-                'type': 'object',
-                'properties': {
-                    'rsskey': {'type': 'string'}
-                },
-                'additionalProperties': False
-            }
-        }
+根据配置的主域名，反射调用 ptsites/sites/{主域名}.py 中 MainClass.build_sign_in_entry()
 
-    """
-    构造辅种地址
-    """
-    @classmethod
-    def build_reseed(cls, entry, config, site, passkey, torrent_id):
-        download_page = site['download_page'].format(torrent_id=torrent_id, rsskey=passkey['rsskey'])
-        entry['url'] = urljoin(MainClass.URL, download_page)
+#### 3. 签到
+executor.sign_in() 
 
-    """
-    不存在cookie时的登录流程，附加到正常签到之前
-    """
-    def build_login_workflow(self, entry, config):
-        return [
-            Work(
-                url='/login',
-                method='get',
-                check_state=('network', NetworkState.SUCCEED),
-            ),
-            Work(
-                url='/login',
-                # 调用的方法 sign_in_by_{method}
-                method='password',
-                check_state=('network', NetworkState.SUCCEED),
-                response_urls=['', '/pages/1'],
-                token_regex=r'(?<=name="_token" value=").+?(?=")',
-                captcha_regex=r'(?<=name="_captcha" value=").+?(?=")',
-            )
-        ]
+调用 MainClass.sign_in()
 
-    """
-    签到流程
-    """
-    def build_workflow(self, entry, config):
-        return [
-            Work(
-                # 请求的url
-                url='/',
-                # 调用的方法 sign_in_by_{method}
-                method='get',
-                # 成功判断正则
-                succeed_regex=('<a class="top-nav__username" href="https://pt.hdpost.top/users/(.*?)">', 1),
-                '''
-                判断请求执行的状况(网络错误会导致entry直接失败)
-                network: 网络
-                sign_in: 使用 succeed_regex 对响应做正则判断
-                final: 调用sign_in进行最终确认
-                sign_in 和 final 的区别在于 sign_in 在正则判断失败时 返回 SignState.NO_SIGN_IN，而 final 返回 SignState.SIGN_IN_FAILED
-                '''
-                check_state=('final', SignState.SUCCEED),
-                is_base_content=True,
-                # 跳转地址在在集合中时不会失败
-                response_urls=['', '/']
-            )
-        ]
+如果 MainClass 是 Message 的子类，则调用 MainClass.get_messages()
 
-    '''
-    自定义方法
-    每个 sign_in_by_{method} 方法都会接收4个参数
-    entry: entry
-    config: auto_sign_in 的总配置, 当前站点配置存在 entry['site_config'] 下
-    work: 当前调用的work
-    last_content: 上次请求返回的结果
+如果 MainClass 是 Detail 的子类，则调用 MainClass.get_details()
 
-    返回请求的 response，供 check_state 检查
-    '''
-    def sign_in_by_password(self, entry, config, work, last_content):
-        login = entry['site_config'].get('login')
-        if not login:
-            entry.fail_with_prefix('Login data not found!')
-            return
-        login_page = get_soup(last_content)
-        hidden_input = login_page.select_one('#formContent > form > input[type=hidden]:nth-child(7)')
-        name = hidden_input.attrs['name']
-        value = hidden_input.attrs['value']
-        data = {
-            '_token': re.search(work.token_regex, last_content).group(),
-            'username': login['username'],
-            'password': login['password'],
-            'remember': 'on',
-            '_captcha': re.search(work.captcha_regex, last_content).group(),
-            '_username': '',
-            name: value,
-        }
-        login_response = self._request(entry, 'post', work.url, data=data)
-        login_network_state = self.check_network_state(entry, work, login_response)
-        if login_network_state != NetworkState.SUCCEED:
-            return
-        return login_response
-
-    '''
-    构造统计的选择器
-    '''
-    def build_selector(self):
-        selector = super(MainClass, self).build_selector()
-        NetUtils.dict_merge(selector, {
-            # 选择用户id
-            'user_id': '/users/(.*?)/',
-            # 数据源
-            'detail_sources': {
-                'default': {
-                    # 不提取text，false时只会保留element的text
-                    'do_not_strip': True,
-                    'elements': {
-                        # css选择器
-                        'bar': 'ul.top-nav__ratio-bar',
-                        'header': '.header',
-                        'data_table': '.user-info'
-                    }
-                }
-            },
-            'details': {
-                'uploaded': {
-                    # 可使用元组指定提取的分组序号，使用str时，默认提取第一个
-                    'regex': '上传.+?([\\d.]+ ?[ZEPTGMK]?iB)'
-                },
-                'downloaded': {
-                    'regex': '下载.+?([\\d.]+ ?[ZEPTGMK]?iB)'
-                },
-                'share_ratio': {
-                    'regex': '分享率.+?([\\d.]+)',
-                    # 指定字符串的处理方法，以返回正确的数字或者日期格式
-                    'handle': self.handle_share_ratio
-                },
-                'points': {
-                    'regex': '魔力.+?(\\d[\\d,. ]*)',
-                    'handle': self.handle_points
-                },
-                'join_date': {
-                    'regex': '注册日期 (.*?\\d{4})',
-                    'handle': self.handle_join_date
-                },
-                'seeding': {
-                    'regex': '做种.+?(\\d+)'
-                },
-                'leeching': {
-                    'regex': '吸血.+?(\\d+)'
-                },
-                'hr': {
-                    'regex': '有效.+?(\\d+)'
-                }
-            }
-        })
-        return selector
-
-    def handle_share_ratio(self, value):
-        if value in ['.']:
-            return '0'
-        else:
-            return value
-
+#### Detail 相关
+get_details() 返回数据格式
+```python
+{'uploaded': '44.216 TB', 'downloaded': '1.676 TB', 'share_ratio': '26.376', 'points': '821226.3', 'join_date': '2020-06-14', 'seeding': '0', 'leeching': '0', 'hr': '0'}
 ```
 
+USER_CLASSES 数据格式说明
 
+统计图表上的进度条
 
+数组长度为 2 时，第一个数字为 最低保号 要求，第二个为 最高等级 要求
+
+数组长度为 1 时，视为 最高等级 要求
+
+数组长度必须统一
+
+未达到 最低保号 时，颜色为蓝色
+
+达到 最低保号 后，颜色为紫色
+
+达到 最高等级 后，颜色为橙色
+
+只支持以下数据作为判断，均为可选项
+```python
+{
+        'uploaded': [1832519379627, 109951162777600],
+        'downloaded': [2199023255552, 10995116277760],
+        'share_ratio': [1.2, 2],
+        'points': [400000, 2000000],
+        'days': [35, 35]
+}
+```
