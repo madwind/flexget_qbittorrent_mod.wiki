@@ -68,7 +68,7 @@
       # 请保证密码足够复杂
       FG_WEBUI_PASSWD: 12nfo34ivc043iv9
       PUID: 1000
-      PGID：1000
+      PGID: 1000
       FG_LOG_LEVEL: INFO
       TZ: Asia/Shanghai
     volumes:
