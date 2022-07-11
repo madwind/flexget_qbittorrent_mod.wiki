@@ -38,7 +38,7 @@
 - qBittorrent > 4.3.2
 - Flexget > 3.1.115 (python-telegram-bot==12.8 chardet baidu-aip pillow pandas matplotlib fuzzywuzzy python-Levenshtein
   pyppeteer pyppeteer_stealth)
-- Python > 3.8
+- Python >= 3.9
 
 ### 安装插件
 
