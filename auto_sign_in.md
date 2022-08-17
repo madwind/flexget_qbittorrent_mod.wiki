@@ -21,8 +21,9 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
         <site_name>: <cookie>
 ```
 ### 已适配站点
-当前例子 config.yml 将 sites 配置在 variables 下，是无法在 webui 中获得自动补全的好处的。所以不熟悉的时候可以直接配置在
+当前例子 config.yml 将 sites 配置在 variables 下，是无法在 webui 中获得自动补全的好处的。所以不熟悉的时候可以直接配置在 sites 之下
 
+[站点配置格式](https://github.com/madwind/flexget_qbittorrent_mod/blob/master/config_example.yml#L36)
 ```yaml
 tasks:
   sign_in:
