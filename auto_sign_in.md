@@ -13,6 +13,7 @@ aipocr参数获取: <https://cloud.baidu.com/doc/OCR/s/dk3iqnq51>
       max_workers: 4 #线程数
       get_messages: yes #设为no跳过获取未读信息。默认yes
       get_details: yes #设为no跳过获取统计。默认yes
+      cookie_backup: yes #设为no跳过cookie备份 (config/cookies.bak)。默认yes
       aipocr:
         app_id: <app_id>
         api_key: <api_key>
