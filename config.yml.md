@@ -31,6 +31,7 @@ variables:
           - username: 'xxxxxxxx'
   sites: &sites_setting
     # auto_sin_in 已适配网站（查看ptsites/sites下站点）
+    # 将 sites 配置在 variables 下，是无法在 webui 中获得自动补全的好处的。所以不熟悉的时候可以直接配置在 auto_sin_in / sites 之下
     pt1: 'xxxxxxxxxxxxx'
     pt2:
       cookie: 'xxxxxxxxxxxxx'
