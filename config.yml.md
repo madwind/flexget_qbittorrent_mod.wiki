@@ -323,7 +323,7 @@ tasks:
     #官方插件： if 过滤器
     if:
       #参考entry属性列表
-      #种子在 Rss分类 并且 最后活动时间 < 2天 
+      #种子在 Rss分类 并且 最后活动时间 > 2天 
       - qbittorrent_category in ['Rss'] and qbittorrent_last_activity < now - timedelta(days=2): accept
       #当种子不属于 reseed 时，检测做种时间，防止hr
       - "'reseed' not in qbittorrent_tags":
