@@ -62,14 +62,6 @@ tasks:
             password: xxxxxxxx
             #二次验证, 扫描二维码得到文本 otpauth://totp/*****:****?secret=[secret_key]&issuer=***** (只取[secret_key]部分)
             secret_key: <secret_key>
-        m-team:
-          cookie: 'xxxxxxxx'
-          #二次验证, 扫描二维码得到文本 otpauth://totp/*****:****?secret=[secret_key]&issuer=***** (只取[secret_key]部分)
-          secret_key: <secret_key>
-          login:
-            username: 'xxxxxxxx'
-            password: 'xxxxxxxx'
-
 ```
 dmhy:
 ```yaml
@@ -94,6 +86,12 @@ gazellegames:
           cookie: 'xxxxxxx'
           key: 'xxxxxxx'
           name: 'xxxxxxx'
+```
+m-team:
+```yaml
+      sites:
+        m-team:
+          key: 'xxxxxxx'
 ```
 ### qbittorrent
 qbittorrent 信息获取
