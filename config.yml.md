@@ -265,7 +265,7 @@ tasks:
       # 设置输出客户端类型
       to: qbittorrent_mod
       #IYUU token 获取方法请查阅顶部介绍的 IYUUAutoReseed 项目
-      iyuu: xxxxxxxxxxxxxxxxxxxx
+      token: xxxxxxxxxxxxxxxxxxxx
       user-agent: '{? headers.user_agent ?}'
       #站点密钥
       passkeys:
