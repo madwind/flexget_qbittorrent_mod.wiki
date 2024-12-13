@@ -47,16 +47,3 @@ json模式： <https://work.weixin.qq.com/api/doc/90000/90135/90236>
               corp_secret: 'xxxxxxxx'
               type: json
 ```
-## telegram_mod
-基于官方telegram插件修改，添加消息过长自动分割，发送统计图
-```yml
-    notify:
-      entries:
-        message: "Title: {{title}}"
-        via:
-          - telegram_mod:
-              bot_token: 'xxxxxxxx'
-              image: 'details_report.png' #发送 config 目录 下的 details_report.png 图片
-              recipients:
-                - username: 'xxxxxxxx'
-```
