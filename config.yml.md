@@ -25,10 +25,13 @@ variables:
         agent_id: 'xxxxxxxx'
         #用户id
         to_user: 'xxxxxxxx'
+    # Telegram 配置参见 https://flexget.com/en/Plugins/Notifiers/telegram
     - telegram:
-        bot_token: xxxxxxxx
+        bot_token: 'xxxxxxxx'
         recipients:
-          - username: 'xxxxxxxx'
+          # Chat ID 通过 @raw_data_bot (https://t.me/raw_data_bot) 获取
+          - chat_id: xxxxxxxx
+        socks_proxy: socks5://user:pass@host:port
   sites: &sites_setting
     # auto_sin_in 已适配网站（查看ptsites/sites下站点）
     # 将 sites 配置在 variables 下，是无法在 webui 中获得自动补全的好处的。所以不熟悉的时候可以直接配置在 auto_sin_in / sites 之下
